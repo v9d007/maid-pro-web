@@ -138,7 +138,7 @@ export const CITIES_DATA: Record<string, CityInfo> = {
         hiService: "पार्ट-टाइम मेड (झाड़ू, पोछा व बर्तन)",
         shift: "1 to 2 Hours daily",
         hiShift: "1 से 2 घंटे प्रतिदिन",
-        rate: "₹2,500 – ₹4,000 / month",
+        rate: "₹2,500 – ₹5,000 / month",
         badge: "Most Requested",
         popular: true,
       },
@@ -212,9 +212,9 @@ export const CITIES_DATA: Record<string, CityInfo> = {
     faqs: [
       {
         question: "How much does a part-time maid cost in Kalyan West and Kalyan East?",
-        answer: "In Kalyan West and Kalyan East, part-time maids for basic sweeping, mopping, and utensil washing (vessels) typically charge ₹2,500 to ₹4,000 per month depending on apartment size (1 BHK vs 2 BHK) and family count. We provide fixed, transparent monthly slabs with zero broker commission.",
+        answer: "In Kalyan West and Kalyan East, part-time maids for basic sweeping, mopping, and utensil washing (vessels) typically charge ₹2,500 to ₹5,000 per month depending on hours (1 to 2 hrs daily), apartment size (1 BHK vs 2 BHK), and family count. We provide fixed, transparent monthly slabs with zero broker commission.",
         hiQuestion: "कल्याण पश्चिम और पूर्व में पार्ट-टाइम मेड का मासिक वेतन कितना होता है?",
-        hiAnswer: "कल्याण पश्चिम व पूर्व में 1 BHK और 2 BHK फ्लैट्स के लिए झाड़ू-पोछा और बर्तन मांजने का मासिक वेतन ₹2,500 से ₹4,000 के बीच होता है। मेडप्रो में कोई अतिरिक्त एजेंट कमीशन नहीं होता।"
+        hiAnswer: "कल्याण पश्चिम व पूर्व में 1 BHK और 2 BHK फ्लैट्स के लिए झाड़ू-पोछा और बर्तन मांजने का मासिक वेतन ₹2,500 से ₹5,000 के बीच (1 से 2 घंटे दैनिक शिफ्ट के अनुसार) होता है। मेडप्रो में कोई अतिरिक्त एजेंट कमीशन नहीं होता।"
       },
       {
         question: "Can I hire a veg and non-veg cook for home in Kalyan West Mumbai?",
