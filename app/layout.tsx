@@ -65,20 +65,30 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col bg-white text-slate-900 dark:bg-[#0b1318] dark:text-slate-100 transition-colors duration-200">
         <Providers>{children}</Providers>
 
-        {/* Google Analytics Tag from Live Site */}
+        {/* Google Analytics 4 & Google Ads Tag */}
         <Script
-          strategy="lazyOnload"
+          strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-CJ3550BZ7B"
         />
         <Script
           id="google-analytics"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-CJ3550BZ7B');
+              window.gtag = function gtag(){window.dataLayer.push(arguments);};
+              window.gtag('js', new Date());
+              window.gtag('config', 'G-CJ3550BZ7B');
+              ${
+                process.env.NEXT_PUBLIC_GA_ID && process.env.NEXT_PUBLIC_GA_ID !== "G-CJ3550BZ7B"
+                  ? `window.gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');`
+                  : ""
+              }
+              ${
+                process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
+                  ? `window.gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}');`
+                  : ""
+              }
             `,
           }}
         />
