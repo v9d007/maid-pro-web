@@ -230,6 +230,73 @@ export const CityPageClient: React.FC<CityPageClientProps> = ({ city }) => {
         cityOrLocality={city.name}
       />
 
+      {/* 4. City-Specific Monthly Salary & Shift Guide (when defined) */}
+      {city.salaryRates && city.salaryRates.length > 0 && (
+        <section className="py-12 sm:py-16 bg-slate-50/80 dark:bg-[#0d171f] border-y border-slate-200/70 dark:border-slate-800/80 transition-colors duration-200">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 dark:bg-emerald-500/15 border border-primary/20 dark:border-emerald-500/30 text-primary dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{isHindi ? `${city.hiName} मासिक वेतन गाइड` : `${city.name} Rate Guide`}</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-50 font-heading tracking-tight">
+                {isHindi
+                  ? `${city.hiName} में घरेलू सहायकों का पारदर्शी मासिक वेतन`
+                  : `Transparent Monthly Helper Rates in ${city.name}`}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                {isHindi
+                  ? "ट्रायल से पहले कोई अग्रिम शुल्क नहीं। सीधे सहायक को मासिक वेतन भुगतान करें।"
+                  : "Zero advance before candidate interview & 3-day trial. Pay monthly salary directly to your helper."}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {city.salaryRates.map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-2xl p-5 bg-white dark:bg-[#121c24] border transition-all flex flex-col justify-between gap-3 shadow-xs hover:shadow-md ${
+                    item.popular
+                      ? "border-primary/40 dark:border-emerald-500/40 ring-1 ring-primary/10"
+                      : "border-slate-200/90 dark:border-slate-800"
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-slate-100 leading-snug">
+                        {isHindi ? item.hiService : item.service}
+                      </h3>
+                      {item.badge && (
+                        <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-primary dark:text-emerald-400 shrink-0" />
+                      <span>{isHindi ? item.hiShift : item.shift}</span>
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <span className="font-heading font-extrabold text-base text-primary dark:text-emerald-400">
+                      {item.rate}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenBooking(`${item.service} (${city.name})`)}
+                      className="text-xs font-bold px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-white dark:bg-emerald-500/15 dark:hover:bg-emerald-600 dark:text-emerald-300 dark:hover:text-white transition cursor-pointer"
+                    >
+                      {isHindi ? "बुक करें →" : "Book Now →"}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 5. Bureau & Agency Comparison (Addresses Sulekha/Bookmybai/Local agency queries) */}
       <MaidBureauComparison
         cityName={city.name}
@@ -251,7 +318,7 @@ export const CityPageClient: React.FC<CityPageClientProps> = ({ city }) => {
       />
 
       {/* 9. Footer */}
-      <Footer />
+      <Footer city={city} />
 
       {/* Modals */}
       <BookingModal

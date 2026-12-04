@@ -18,6 +18,7 @@ export const MaidBureauComparison: React.FC<MaidBureauComparisonProps> = ({
 }) => {
   const { language } = useLanguage();
   const isHindi = language === "hi";
+  const displayHiCity = hiCityName || cityName;
 
   const comparisonRows = [
     {
@@ -66,13 +67,13 @@ export const MaidBureauComparison: React.FC<MaidBureauComparisonProps> = ({
         : "Free candidate telephonic/in-person introduction; hire only if satisfied",
     },
     {
-      feature: isHindi ? "लोकल कस्टमर सपोर्ट व हेल्पलाइन" : "Dedicated Support in Kalyan",
+      feature: isHindi ? "लोकल कस्टमर सपोर्ट व हेल्पलाइन" : `Dedicated Support in ${cityName}`,
       traditional: isHindi
         ? "दलाल अक्सर नंबर बंद कर लेते हैं या कॉल सेंटर पर टालते हैं"
         : "Brokers switch off phones or route you to unresponsive call centers",
       maidPro: isHindi
-        ? "लोकल कल्याण डेस्क (+91 93210 34262) सातों दिन सक्रिय"
-        : "Dedicated Kalyan support desk (+91 93210 34262) available 7 days a week",
+        ? `लोकल ${displayHiCity} डेस्क (+91 93210 34262) सातों दिन सक्रिय`
+        : `Dedicated ${cityName} support desk (+91 93210 34262) available 7 days a week`,
     },
   ];
 
@@ -103,7 +104,7 @@ export const MaidBureauComparison: React.FC<MaidBureauComparisonProps> = ({
 
           <p className="text-xs sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             {isHindi
-              ? "कल्याण में पारंपरिक दलालों को ₹15,000–₹25,000 अग्रिम कमीशन देना बंद करें। जानें कि क्यों 5,000+ परिवार सुरक्षित और पारदर्शी घरेलू सहायता के लिए MaidPro चुनते हैं।"
+              ? `${displayHiCity} में पारंपरिक दलालों को ₹15,000–₹25,000 अग्रिम कमीशन देना बंद करें। जानें कि क्यों 5,000+ परिवार सुरक्षित और पारदर्शी घरेलू सहायता के लिए MaidPro चुनते हैं।`
               : `Avoid paying non-refundable 1-month commissions to offline bureaus or online directories in ${cityName}. See how MaidPro guarantees safety, transparency, and instant replacements.`}
           </p>
         </div>
@@ -119,7 +120,7 @@ export const MaidBureauComparison: React.FC<MaidBureauComparisonProps> = ({
                 <th className="py-4 px-6 text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-400 font-heading w-1/3 bg-rose-50/50 dark:bg-rose-950/20">
                   <div className="flex items-center gap-1.5">
                     <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                    <span>{isHindi ? "पारंपरिक दलाल / सुलेखा एजेंसी" : "Traditional Kalyan Bureaus / Sulekha"}</span>
+                    <span>{isHindi ? "पारंपरिक दलाल / सुलेखा एजेंसी" : `Traditional ${cityName} Bureaus / Sulekha`}</span>
                   </div>
                 </th>
                 <th className="py-4 px-6 text-xs sm:text-sm font-bold text-primary dark:text-emerald-400 font-heading w-1/3 bg-emerald-50/60 dark:bg-emerald-950/30">
@@ -168,7 +169,7 @@ export const MaidBureauComparison: React.FC<MaidBureauComparisonProps> = ({
               {/* Traditional */}
               <div className="p-3 rounded-lg bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40 space-y-1">
                 <span className="text-[11px] font-bold text-rose-800 dark:text-rose-300 uppercase tracking-wide block">
-                  {isHindi ? "पारंपरिक दलाल / एजेंसी" : "Traditional Kalyan Bureaus"}
+                  {isHindi ? "पारंपरिक दलाल / एजेंसी" : `Traditional ${cityName} Bureaus`}
                 </span>
                 <div className="flex items-start gap-2 text-xs text-rose-900 dark:text-rose-200">
                   <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />

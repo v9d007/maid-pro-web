@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `https://maidprosolution4you.in/${data.citySlug}/${data.slug}`;
 
   const isKalyan = data.citySlug === "kalyan-mumbai";
+  const isNcr = ["ghaziabad", "noida", "greater-noida", "delhi"].includes(data.citySlug);
 
   const keywords = isKalyan
     ? [
@@ -52,14 +53,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         `Bookmybai domestic workers ${data.name}`,
         `Maid in ${data.name} ${data.cityName}`,
       ]
-    : [
-        `Maid in ${data.name} ${data.cityName}`,
-        `House Maid service ${data.name}`,
-        `Deep cleaning ${data.name} ${data.cityName}`,
-        `Cook in ${data.name}`,
-        `Babysitter in ${data.name}`,
-        `Maid Pro Solution 4 You ${data.name}`,
-      ];
+    : isNcr
+      ? [
+          `Maid service in ${data.name}`,
+          `Housemaid in ${data.name} ${data.cityName}`,
+          `Full time maid in ${data.name}`,
+          `24 hour live-in maid ${data.name}`,
+          `Cook for home in ${data.name}`,
+          `Babysitter and nanny in ${data.name}`,
+          `Japa maid in ${data.name}`,
+          `Elderly care attendant ${data.name}`,
+          `Aadhaar verified maid ${data.name}`,
+          `Deep cleaning ${data.name} ${data.cityName}`,
+          `Maid agency ${data.name}`,
+        ]
+      : [
+          `Maid in ${data.name} ${data.cityName}`,
+          `House Maid service ${data.name}`,
+          `Deep cleaning ${data.name} ${data.cityName}`,
+          `Cook in ${data.name}`,
+          `Babysitter in ${data.name}`,
+          `Maid Pro Solution 4 You ${data.name}`,
+        ];
 
   return {
     title: data.metaTitle,
