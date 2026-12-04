@@ -5,13 +5,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, MessageCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { FORMATTED_PHONE, BUSINESS_ADDRESS, getDirectWhatsAppChatLink } from "@/utils/whatsapp";
-import { ALL_CITIES } from "@/data/citiesData";
+import { ALL_CITIES, CityInfo } from "@/data/citiesData";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackEvent } from "@/utils/analytics";
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  city?: CityInfo;
+}
+
+export const Footer: React.FC<FooterProps> = ({ city }) => {
   const { language, t } = useLanguage();
+  const displayAddress = city && city.slug !== "agra" ? city.address : BUSINESS_ADDRESS;
 
   return (
     <>
@@ -26,8 +31,8 @@ export const Footer: React.FC = () => {
 
               <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-w-sm">
                 {language === "hi"
-                  ? "भारत के 10+ प्रमुख शहरों (आगरा, गाजियाबाद, मुंबई, जयपुर, इंदौर, ग्वालियर आदि) में 100% पुलिस-सत्यापित मेड, कुक, और डीप क्लीनिंग सेवाएं।"
-                  : "India's trusted platform for verified domestic helpers, cooks, and professional cleaning across Agra, Ghaziabad, Kalyan Mumbai, Jaipur, Indore, and 5+ cities."}
+                  ? "दिल्ली एनसीआर (गाजियाबाद, नोएडा, दिल्ली), आगरा, कल्याण मुंबई, जयपुर, इंदौर व 10+ शहरों में 100% पुलिस-सत्यापित मेड, कुक और डीप क्लीनिंग सेवाएं।"
+                  : "India's trusted platform for verified domestic helpers, cooks, and professional cleaning across Delhi NCR (Ghaziabad, Noida, Delhi), Agra, Kalyan Mumbai, Jaipur, Indore, and nearby cities."}
               </p>
 
               <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-semibold text-xs pt-0.5">
@@ -81,17 +86,27 @@ export const Footer: React.FC = () => {
               <div className="space-y-2.5 text-xs">
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-primary dark:text-emerald-400 flex-shrink-0 mt-0.5" />
-                  <a
-                    href="https://www.google.com/maps/place/?q=place_id:ChIJVc9fl4x3dDkRTMItenDGfAE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary dark:hover:text-emerald-400 transition"
-                  >
-                    <span className="leading-snug block text-slate-700 dark:text-slate-300">{BUSINESS_ADDRESS}</span>
-                    <span className="text-[10px] text-primary dark:text-emerald-400 font-bold block mt-0.5 underline">
-                      {language === "hi" ? "दिशा-निर्देश देखें →" : "Get Directions →"}
+                  <div className="space-y-0.5">
+                    <span className="leading-snug block text-slate-700 dark:text-slate-300">
+                      {displayAddress}
                     </span>
-                  </a>
+                    {(!city || city.slug === "agra") ? (
+                      <a
+                        href="https://www.google.com/maps/place/?q=place_id:ChIJVc9fl4x3dDkRTMItenDGfAE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[10px] text-primary dark:text-emerald-400 font-bold block mt-0.5 underline hover:opacity-80 transition"
+                      >
+                        {language === "hi" ? "दिशा-निर्देश देखें →" : "Get Directions →"}
+                      </a>
+                    ) : (
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
+                        {language === "hi"
+                          ? `${city.hiName} सेवा केंद्र • मुख्यालय: आगरा`
+                          : `${city.name} Service Desk • HQ: Agra`}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2.5">

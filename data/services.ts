@@ -78,6 +78,25 @@ export function getCityTier(cityOrLocality?: string): CityTier {
     s.includes("indirapuram") ||
     s.includes("vaishali") ||
     s.includes("vasundhara") ||
+    s.includes("kaushambi") ||
+    s.includes("crossings") ||
+    s.includes("raj nagar") ||
+    s.includes("siddharth vihar") ||
+    s.includes("lal kuan") ||
+    s.includes("noida") ||
+    s.includes("greater noida") ||
+    s.includes("gaur city") ||
+    s.includes("pari chowk") ||
+    s.includes("delhi") ||
+    s.includes("mayur vihar") ||
+    s.includes("preet vihar") ||
+    s.includes("patparganj") ||
+    s.includes("dwarka") ||
+    s.includes("rohini") ||
+    s.includes("pitampura") ||
+    s.includes("saket") ||
+    s.includes("greater kailash") ||
+    s.includes("vasant kunj") ||
     s.includes("ncr") ||
     s.includes("jaipur") ||
     s.includes("mansarovar") ||

@@ -133,8 +133,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ city }) => {
 
                 <p>
                   {language === "hi"
-                    ? "हमने इस असंगठित व्यवस्था को एक आधुनिक, भरोसेमंद मंच में बदलकर परिवारों को प्रशिक्षित, 100% पुलिस-सत्यापित सहायक उपलब्ध कराए हैं — बिना किसी अग्रिम कमीशन के। आगरा, गाजियाबाद, मुंबई MMR, जयपुर, इंदौर, ग्वालियर सहित 10+ प्रमुख शहरों में हम अपने सहायकों को निष्पक्ष वेतन और परिवारों को 24 घंटे में मुफ्त रिप्लेसमेंट गारंटी प्रदान करते हैं।"
-                    : "We transformed this informal ecosystem into an organized pan-India platform where families receive thoroughly vetted, etiquette-trained helpers with zero advance fee. Operating across 10+ key hubs including Agra, Ghaziabad, Kalyan Mumbai, Jaipur, Indore, and Gwalior, we ensure fair living wages for staff and guaranteed 24-hour backup replacements for households."}
+                    ? "हमने इस असंगठित व्यवस्था को एक आधुनिक, भरोसेमंद मंच में बदलकर परिवारों को प्रशिक्षित, 100% पुलिस-सत्यापित सहायक उपलब्ध कराए हैं — बिना किसी अग्रिम कमीशन के। दिल्ली एनसीआर (गाजियाबाद, नोएडा, दिल्ली), आगरा, कल्याण मुंबई, जयपुर, इंदौर और ग्वालियर सहित 10+ प्रमुख शहरों में हम निष्पक्ष वेतन और 24 घंटे में मुफ्त रिप्लेसमेंट गारंटी प्रदान करते हैं।"
+                    : "We transformed this informal ecosystem into an organized pan-India platform where families receive thoroughly vetted, etiquette-trained helpers with zero advance fee before trial. Operating across 10+ key hubs including Delhi NCR (Ghaziabad, Noida, Delhi), Agra, Kalyan Mumbai, Jaipur, Indore, and Gwalior, we ensure fair living wages for staff and guaranteed backup replacements for households."}
                 </p>
               </div>
             </div>

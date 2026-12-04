@@ -26,14 +26,25 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   }
 
   const isKalyan = city.slug === "kalyan-mumbai";
+  const isNcrCity = ["ghaziabad", "noida", "greater-noida", "delhi"].includes(city.slug);
 
   const title = isKalyan
     ? "Maid Service in Kalyan West & East | 100% Verified Housemaids, Cooks & Babysitter - MaidPro"
-    : `Maid Service in ${city.name} | 100% Verified House Maids & Deep Cleaning`;
+    : city.slug === "ghaziabad"
+      ? "Maid Service in Ghaziabad (Indirapuram, Vaishali, Vasundhara) | Verified Maids & Cooks - MaidPro"
+      : city.slug === "noida"
+        ? "Maid Service in Noida & Noida Extension | 100% Verified Housemaids, Cooks & Nannies - MaidPro"
+        : city.slug === "greater-noida"
+          ? "Maid Service in Greater Noida & Techzone 4 | Verified Maids, Cooks & Live-In Help - MaidPro"
+          : city.slug === "delhi"
+            ? "Maid Agency in Delhi NCR | Verified 24-Hour Live-In Maids, Cooks & Japa Care - MaidPro"
+            : `Maid Service in ${city.name} | 100% Verified House Maids & Deep Cleaning`;
 
   const description = isKalyan
     ? "Hire 100% Aadhaar & Police-verified housemaids, cooks (veg/non-veg), babysitters, 24-hr live-in maids & deep cleaning in Kalyan West, Kalyan East & Dombivli. Call/WhatsApp: +91 93210 34262."
-    : `${city.tagline}. Hire police-verified housemaids, cooks, babysitters & patient attendants across ${city.name} with instant replacement and zero advance fee.`;
+    : isNcrCity
+      ? `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24-hr live-in maids, babysitters & Japa nannies in ${city.name}. Zero advance before trial & free replacement guarantee. Call/WhatsApp: +91 93210 34262.`
+      : `${city.tagline}. Hire police-verified housemaids, cooks, babysitters & patient attendants across ${city.name} with instant replacement and zero advance fee.`;
 
   const kalyanKeywords = [
     "Maid service in Kalyan West",
@@ -56,18 +67,39 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     "Bookmybai domestic workers Kalyan",
   ];
 
+  const ncrKeywords = [
+    `Maid service in ${city.name}`,
+    `Maid agency in ${city.name}`,
+    `Full time maid in ${city.name}`,
+    `24 hour live-in maid ${city.name}`,
+    `Housemaid in ${city.name}`,
+    `Home cook in ${city.name}`,
+    `Veg and non-veg cook ${city.name}`,
+    `Babysitter and nanny in ${city.name}`,
+    `Japa maid in ${city.name}`,
+    `Elderly care attendant ${city.name}`,
+    `Aadhaar verified maid ${city.name}`,
+    `Deep house cleaning ${city.name}`,
+  ];
+
   const keywords = isKalyan
     ? [...kalyanKeywords, ...city.localities.map((loc) => `Maid in ${loc.name}`)]
-    : [
-        `Maid Service in ${city.name}`,
-        `Housemaid ${city.name}`,
-        `Cook in ${city.name}`,
-        `Deep House Cleaning ${city.name}`,
-        `Babysitter ${city.name}`,
-        `Elderly Care ${city.name}`,
-        `24 Hour Live in Maid ${city.name}`,
-        ...city.localities.map((loc) => `Maid in ${loc.name}`),
-      ];
+    : isNcrCity
+      ? [
+          ...ncrKeywords,
+          ...city.localities.map((loc) => `Maid in ${loc.name}`),
+          ...city.localities.map((loc) => `Cook in ${loc.name}`),
+        ]
+      : [
+          `Maid Service in ${city.name}`,
+          `Housemaid ${city.name}`,
+          `Cook in ${city.name}`,
+          `Deep House Cleaning ${city.name}`,
+          `Babysitter ${city.name}`,
+          `Elderly Care ${city.name}`,
+          `24 Hour Live in Maid ${city.name}`,
+          ...city.localities.map((loc) => `Maid in ${loc.name}`),
+        ];
 
   return {
     title,

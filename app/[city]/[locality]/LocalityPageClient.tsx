@@ -278,7 +278,7 @@ export const LocalityPageClient: React.FC<LocalityPageClientProps> = ({ locality
       <Testimonials />
 
       {/* 8. About Section */}
-      <AboutSection />
+      <AboutSection city={parentCity} />
 
       {/* 9. Frequently Asked Questions (Localized) */}
       <FAQSection
@@ -288,7 +288,7 @@ export const LocalityPageClient: React.FC<LocalityPageClientProps> = ({ locality
       />
 
       {/* 10. Global Footer */}
-      <Footer />
+      <Footer city={parentCity} />
 
       {/* Callback / Enquiry Modal */}
       <BookingModal

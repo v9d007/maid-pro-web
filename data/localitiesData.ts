@@ -56,6 +56,9 @@ function createLocalityInfo(
       customMetaTitle = `Maid Service in Dombivli East & Palava | Verified Housemaids & Cooks - MaidPro`;
       customMetaDesc = `Hire verified housemaids, daily cooks & nannies in Dombivli East & Lodha Palava. Zero advance fee & 24h replacement. Call/WhatsApp: +91 93210 34262.`;
     }
+  } else if (["ghaziabad", "noida", "greater-noida", "delhi"].includes(citySlug)) {
+    customMetaTitle = `Maid Service in ${name}, ${city.name} | Verified Maids, Cooks & 24hr Nannies - MaidPro`;
+    customMetaDesc = `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24hr live-in maids, babysitters & Japa care in ${name}, ${city.name} (${pincode}). Free trial & replacement guarantee. Call/WhatsApp: +91 93210 34262.`;
   }
 
   return {

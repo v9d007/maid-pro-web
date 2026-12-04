@@ -58,7 +58,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
           <p className="text-xs sm:text-base text-slate-700 dark:text-slate-200 max-w-xl mx-auto leading-relaxed">
             {cityName
               ? isHindi
-                ? "कल्याण पश्चिम व पूर्व में मेड हायरिंग, वेतन, पुलिस वेरिफिकेशन और रिप्लेसमेंट के सामान्य उत्तर।"
+                ? `${hiCityName || cityName} में मेड हायरिंग, वेतन, पुलिस वेरिफिकेशन और रिप्लेसमेंट के सामान्य उत्तर।`
                 : `Everything you need to know about domestic helpers, monthly salaries, police checks & replacements in ${cityName}.`
               : t.faqs.subtitle}
           </p>
@@ -125,9 +125,22 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
             </div>
           )}
 
-          {FAQS.map((faq) => {
+          {FAQS.filter((faq) => !(cityName && cityName !== "Agra" && faq.id === "f6")).map((faq) => {
             const isOpen = openId === faq.id;
-            const details = getFaqDetails(faq, language);
+            const rawDetails = getFaqDetails(faq, language);
+            const targetEnCity = cityName || "Agra";
+            const targetHiCity = hiCityName || cityName || "आगरा";
+            const details =
+              cityName && cityName !== "Agra"
+                ? {
+                    question: rawDetails.question
+                      .replace(/in Agra/g, `in ${targetEnCity}`)
+                      .replace(/आगरा/g, targetHiCity),
+                    answer: rawDetails.answer
+                      .replace(/in Agra/g, `in ${targetEnCity}`)
+                      .replace(/आगरा/g, targetHiCity),
+                  }
+                : rawDetails;
 
             return (
               <div
