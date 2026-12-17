@@ -42,7 +42,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageInfo> = {
       },
       {
         question: "What are the typical charges for housemaids & cooks in Agra?",
-        answer: "Monthly salary slabs range transparently: 2 hours daily costs ~₹5,000/month, 3 hours ~₹6,000/month, 4 hours ~₹7,000/month, and full-day (8 hours) ~₹12,000 to ₹13,000/month."
+        answer: "Monthly salary slabs range transparently: 2 hours daily costs ₹5,000/month, 3 hours ₹6,000–₹7,000/month, 4 hours ₹7,000–₹8,000/month, 5–6 hours ₹8,000–₹10,000/month, 8–10 hours ₹11,000–₹14,000/month, and 24-hr live-in ₹22,000–₹25,000/month. Dedicated Home Cooks start at ₹2,000/month (1 meal, 1 person; +₹1,500 per extra person) and ₹3,000/month (2 meals, 1 person; +₹2,000 per extra adult)."
       }
     ]
   },
@@ -86,7 +86,7 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageInfo> = {
     faqs: [
       {
         question: "Are home cooks charged at the same rate as housemaids?",
-        answer: "Yes, our domestic home cooking and housekeeping services are available at the exact same transparent rates starting from ₹399 (minimum 2 hours booking) or ₹2,500/month."
+        answer: "Yes, our on-demand hourly services start from ₹799 (minimum 2 hours booking), and dedicated monthly Home Cook plans start at ₹2,000/month (1 meal for 1 person, +₹1,500 per extra person) and ₹3,000/month (2 meals for 1 person, +₹2,000 per extra adult)."
       },
       {
         question: "Are your cooks trained in hygienic kitchen practices?",

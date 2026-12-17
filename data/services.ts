@@ -134,6 +134,78 @@ interface TierPricingOverride {
   monthlySlabs?: PricingSlab[];
 }
 
+const HOUSE_MAID_SINGLE_DAY_EN: PricingSlab[] = [
+  { hours: "2 Hours (Minimum Booking)", rate: "₹799", badge: "Min 2 hrs", note: "Cleaning / Cooking 1 Meal (Min 2 hrs required)" },
+  { hours: "3 Hours", rate: "₹1,199", note: "Cleaning + Cooking + Dishes" },
+  { hours: "4 Hours (Half Day)", rate: "₹1,499", originalRate: "₹1,599", badge: "Save ₹100", note: "Half-Day Maid / Cook" },
+  { hours: "5 Hours", rate: "₹1,799", originalRate: "₹1,999", badge: "Save ₹200", note: "Deep Routine Help" },
+  { hours: "Full Day Work (8 hrs)", rate: "₹2,699", originalRate: "₹3,199", badge: "Save ₹500", note: "Housekeeping + Cooking" },
+];
+
+const HOUSE_MAID_SINGLE_DAY_HI: PricingSlab[] = [
+  { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹799", badge: "न्यूनतम 2 घंटे", note: "सफाई / 1 समय का खाना (न्यूनतम 2 घंटे अनिवार्य)" },
+  { hours: "3 घंटे", rate: "₹1,199", note: "सफाई + खाना + बर्तन" },
+  { hours: "4 घंटे (हाफ-डे)", rate: "₹1,499", originalRate: "₹1,599", badge: "₹100 छूट", note: "हाफ-डे मेड / कुक" },
+  { hours: "5 घंटे", rate: "₹1,799", originalRate: "₹1,999", badge: "₹200 छूट", note: "विस्तृत सहायता" },
+  { hours: "फुल डे वर्क (8 घंटे)", rate: "₹2,699", originalRate: "₹3,199", badge: "₹500 छूट", note: "सफाई व कुकिंग सहायता" },
+];
+
+const HOUSE_MAID_MONTHLY_EN: PricingSlab[] = [
+  { hours: "2 Hours / day", rate: "₹5,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
+  { hours: "Home Cook (1 Meal • 1 Person)", rate: "₹2,000 / mo", badge: "+₹1,500 / extra", note: "+₹1,500 per extra person • Lunch or Dinner" },
+  { hours: "Home Cook (2 Meals • 1 Person)", rate: "₹3,000 / mo", badge: "+₹2,000 / adult", note: "+₹2,000 per extra adult • Lunch + Dinner" },
+  { hours: "3 Hours / day", rate: "₹6,000 – ₹7,000 / mo", note: "Full Cleaning + Home Cooking" },
+  { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
+  { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹10,000 / mo", note: "Deep Routine Help & Chores" },
+  { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
+  { hours: "24 Hours Live-In Maid", rate: "₹22,000 – ₹25,000 / mo", badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" },
+];
+
+const HOUSE_MAID_MONTHLY_HI: PricingSlab[] = [
+  { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
+  { hours: "घरेलू कुक (1 समय • 1 व्यक्ति)", rate: "₹2,000 / माह", badge: "+₹1,500 / अतिरिक्त", note: "+₹1,500 प्रति अतिरिक्त व्यक्ति • दोपहर या रात" },
+  { hours: "घरेलू कुक (2 समय • 1 व्यक्ति)", rate: "₹3,000 / माह", badge: "+₹2,000 / वयस्क", note: "+₹2,000 प्रति अतिरिक्त वयस्क • दोपहर + रात" },
+  { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,000 / माह", note: "पूरी सफाई + कुकिंग" },
+  { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
+  { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह", note: "विस्तृत दैनिक कामकाज" },
+  { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹14,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
+  { hours: "24 घंटे लाइव-इन मेड", rate: "₹22,000 – ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" },
+];
+
+const ALL_IN_ONE_SINGLE_DAY_EN: PricingSlab[] = [
+  { hours: "2 Hours (Minimum Booking)", rate: "₹799", badge: "Min 2 hrs", note: "Cleaning + Dishes / Cooking (Min 2 hrs required)" },
+  { hours: "3 Hours", rate: "₹1,199", note: "Cleaning + Cooking + Dishes + Laundry" },
+  { hours: "4 Hours (Half Day)", rate: "₹1,499", originalRate: "₹1,599", badge: "Save ₹100", note: "Half-Day Multi-Task Help" },
+  { hours: "5 Hours", rate: "₹1,799", originalRate: "₹1,999", badge: "Save ₹200", note: "Deep Multi-Task Routine" },
+  { hours: "Full Day (8 hrs)", rate: "₹2,699", originalRate: "₹3,199", badge: "Save ₹500", note: "Complete Home & Cooking Help" },
+];
+
+const ALL_IN_ONE_SINGLE_DAY_HI: PricingSlab[] = [
+  { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹799", badge: "न्यूनतम 2 घंटे", note: "सफाई + बर्तन / कुकिंग (न्यूनतम 2 घंटे अनिवार्य)" },
+  { hours: "3 घंटे", rate: "₹1,199", note: "सफाई + खाना + बर्तन + कपड़े" },
+  { hours: "4 घंटे (हाफ-डे)", rate: "₹1,499", originalRate: "₹1,599", badge: "₹100 छूट", note: "हाफ-डे सभी काम" },
+  { hours: "5 घंटे", rate: "₹1,799", originalRate: "₹1,999", badge: "₹200 छूट", note: "विस्तृत सभी काम" },
+  { hours: "पूरा दिन (8 घंटे)", rate: "₹2,699", originalRate: "₹3,199", badge: "₹500 छूट", note: "संपूर्ण घरेलू व कुकिंग सहायता" },
+];
+
+const ALL_IN_ONE_MONTHLY_EN: PricingSlab[] = [
+  { hours: "2 Hours / day", rate: "₹5,000 / month", badge: "Starter" },
+  { hours: "3 Hours / day", rate: "₹6,000 – ₹7,000 / month" },
+  { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / month", badge: "Most Popular" },
+  { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹10,000 / month" },
+  { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / month", badge: "Full Shift" },
+  { hours: "24 Hours (Live-in Domestic Helper)", rate: "₹22,000 – ₹25,000 / month", badge: "24hr Live-In" },
+];
+
+const ALL_IN_ONE_MONTHLY_HI: PricingSlab[] = [
+  { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर" },
+  { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,000 / माह" },
+  { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय" },
+  { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह" },
+  { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹14,000 / माह", badge: "फुल शिफ्ट" },
+  { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: "₹22,000 – ₹25,000 / माह", badge: "24hr लाइव-इन" },
+];
+
 export const TIER_PRICING_OVERRIDES: Record<
   string,
   Partial<Record<CityTier, { en: TierPricingOverride; hi: TierPricingOverride }>>
@@ -142,89 +214,25 @@ export const TIER_PRICING_OVERRIDES: Record<
     tier2: {
       en: {
         priceTag: "₹399/hr",
-        singleDayHourly: [
-          { hours: "2 Hours (Minimum Booking)", rate: "₹798", badge: "Min 2 hrs", note: "Cleaning / Cooking 1 Meal (₹399/hr • Min 2 hrs)" },
-          { hours: "3 Hours", rate: "₹1,197", note: "Cleaning + Cooking + Dishes" },
-          { hours: "4 Hours (Half Day)", rate: "₹1,596", note: "Half-Day Maid / Cook" },
-          { hours: "5 Hours", rate: "₹1,995", note: "Deep Routine Help" },
-          { hours: "Full Day Work (8-9 hrs)", rate: "₹3,192", note: "Housekeeping + Cooking" },
-        ],
-        monthlySlabs: [
-          { hours: "1 to 1.5 Hours / day", rate: "₹2,000 – ₹3,000 / mo", badge: "Part-Time", note: "Sweeping, Mopping or Utensil Scrub" },
-          { hours: "2 Hours / day", rate: "₹5,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
-          { hours: "Home Cook (1 Meal Daily)", rate: "₹2,500 – ₹3,500 / mo", badge: "Cook (1 Time)", note: "Fresh Lunch or Dinner (Veg / Non-Veg)" },
-          { hours: "Home Cook (2 Meals Daily)", rate: "₹4,500 – ₹6,500 / mo", badge: "Cook (2 Times)", note: "Both Lunch + Dinner Preparation" },
-          { hours: "3 Hours / day", rate: "₹6,000 / mo", note: "Full Cleaning + Home Cooking" },
-          { hours: "4 Hours / day", rate: "₹7,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
-          { hours: "5 to 6 Hours / day", rate: "₹7,500 – ₹9,000 / mo", note: "Deep Routine Help & Chores" },
-          { hours: "8 to 10 Hours / day", rate: "₹9,000 – ₹12,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
-          { hours: "24 Hours Live-In Maid", rate: "₹16,000 – ₹20,000 / mo", badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" },
-        ],
+        singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
+        monthlySlabs: HOUSE_MAID_MONTHLY_EN,
       },
       hi: {
         priceTag: "₹399/घंटा",
-        singleDayHourly: [
-          { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹798", badge: "न्यूनतम 2 घंटे", note: "सफाई / 1 समय का खाना (₹399/घंटा • न्यूनतम 2 घंटे)" },
-          { hours: "3 घंटे", rate: "₹1,197", note: "सफाई + खाना + बर्तन" },
-          { hours: "4 घंटे (हाफ-डे)", rate: "₹1,596", note: "हाफ-डे मेड / कुक" },
-          { hours: "5 घंटे", rate: "₹1,995", note: "विस्तृत सहायता" },
-          { hours: "फुल डे वर्क (8-9 घंटे)", rate: "₹3,192", note: "सफाई व कुकिंग सहायता" },
-        ],
-        monthlySlabs: [
-          { hours: "1 से 1.5 घंटे / दिन", rate: "₹2,000 – ₹3,000 / माह", badge: "पार्ट-टाइम", note: "झाड़ू-पोछा या बर्तन मांजना" },
-          { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
-          { hours: "घरेलू कुक (1 समय भोजन)", rate: "₹2,500 – ₹3,500 / माह", badge: "कुक (1 समय)", note: "दोपहर या रात का ताजा खाना" },
-          { hours: "घरेलू कुक (दोनों समय भोजन)", rate: "₹4,500 – ₹6,500 / माह", badge: "कुक (2 समय)", note: "दोपहर व रात का खाना" },
-          { hours: "3 घंटे / दिन", rate: "₹6,000 / माह", note: "पूरी सफाई + कुकिंग" },
-          { hours: "4 घंटे / दिन", rate: "₹7,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
-          { hours: "5 से 6 घंटे / दिन", rate: "₹7,500 से ₹9,000 / माह", note: "विस्तृत दैनिक कामकाज" },
-          { hours: "8 से 10 घंटे / दिन", rate: "₹9,000 से ₹12,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
-          { hours: "24 घंटे लाइव-इन मेड", rate: "₹16,000 से ₹20,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" },
-        ],
+        singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
+        monthlySlabs: HOUSE_MAID_MONTHLY_HI,
       },
     },
     metro: {
       en: {
         priceTag: "₹399/hr",
-        singleDayHourly: [
-          { hours: "2 Hours (Minimum Booking)", rate: "₹798", badge: "Min 2 hrs", note: "Cleaning / Cooking 1 Meal (₹399/hr • Min 2 hrs)" },
-          { hours: "3 Hours", rate: "₹1,197", note: "Cleaning + Cooking + Dishes" },
-          { hours: "4 Hours (Half Day)", rate: "₹1,596", note: "Half-Day Maid / Cook" },
-          { hours: "5 Hours", rate: "₹1,995", note: "Deep Routine Help" },
-          { hours: "Full Day Work (8-9 hrs)", rate: "₹3,192", note: "Housekeeping + Cooking" },
-        ],
-        monthlySlabs: [
-          { hours: "1 to 1.5 Hours / day", rate: "₹2,500 – ₹3,500 / mo", badge: "Part-Time", note: "Sweeping, Mopping or Utensil Scrub" },
-          { hours: "2 Hours / day", rate: "₹5,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
-          { hours: "Home Cook (1 Meal Daily)", rate: "₹3,000 – ₹4,500 / mo", badge: "Cook (1 Time)", note: "Fresh Lunch or Dinner (Veg / Non-Veg)" },
-          { hours: "Home Cook (2 Meals Daily)", rate: "₹5,500 – ₹7,500 / mo", badge: "Cook (2 Times)", note: "Both Lunch + Dinner Preparation" },
-          { hours: "3 Hours / day", rate: "₹6,000 / mo", note: "Full Cleaning + Home Cooking" },
-          { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
-          { hours: "5 to 6 Hours / day", rate: "₹8,500 – ₹10,500 / mo", note: "Deep Routine Help & Chores" },
-          { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
-          { hours: "24 Hours Live-In Maid", rate: "₹20,000 – ₹25,000 / mo", badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" },
-        ],
+        singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
+        monthlySlabs: HOUSE_MAID_MONTHLY_EN,
       },
       hi: {
         priceTag: "₹399/घंटा",
-        singleDayHourly: [
-          { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹798", badge: "न्यूनतम 2 घंटे", note: "सफाई / 1 समय का खाना (₹399/घंटा • न्यूनतम 2 घंटे)" },
-          { hours: "3 घंटे", rate: "₹1,197", note: "सफाई + खाना + बर्तन" },
-          { hours: "4 घंटे (हाफ-डे)", rate: "₹1,596", note: "हाफ-डे मेड / कुक" },
-          { hours: "5 घंटे", rate: "₹1,995", note: "विस्तृत सहायता" },
-          { hours: "फुल डे वर्क (8-9 घंटे)", rate: "₹3,192", note: "सफाई व कुकिंग सहायता" },
-        ],
-        monthlySlabs: [
-          { hours: "1 से 1.5 घंटे / दिन", rate: "₹2,500 – ₹3,500 / माह", badge: "पार्ट-टाइम", note: "झाड़ू-पोछा या बर्तन मांजना" },
-          { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
-          { hours: "घरेलू कुक (1 समय भोजन)", rate: "₹3,000 – ₹4,500 / माह", badge: "कुक (1 समय)", note: "दोपहर या रात का ताजा खाना" },
-          { hours: "घरेलू कुक (दोनों समय भोजन)", rate: "₹5,500 – ₹7,500 / माह", badge: "कुक (2 समय)", note: "दोपहर व रात का खाना" },
-          { hours: "3 घंटे / दिन", rate: "₹6,000 / माह", note: "पूरी सफाई + कुकिंग" },
-          { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
-          { hours: "5 से 6 घंटे / दिन", rate: "₹8,500 से ₹10,500 / माह", note: "विस्तृत दैनिक कामकाज" },
-          { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 से ₹14,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
-          { hours: "24 घंटे लाइव-इन मेड", rate: "₹20,000 से ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" },
-        ],
+        singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
+        monthlySlabs: HOUSE_MAID_MONTHLY_HI,
       },
     },
   },
@@ -232,77 +240,25 @@ export const TIER_PRICING_OVERRIDES: Record<
     tier2: {
       en: {
         priceTag: "₹5,000/mo",
-        singleDayHourly: [
-          { hours: "2 Hours (Minimum Booking)", rate: "₹798", badge: "Min 2 hrs", note: "Cleaning + Dishes / Cooking (Min 2 hrs required)" },
-          { hours: "3 Hours", rate: "₹1,197", note: "Cleaning + Cooking + Dishes + Laundry" },
-          { hours: "4 Hours (Half Day)", rate: "₹1,596", note: "Half-Day Multi-Task Help" },
-          { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Complete Home & Cooking Help" },
-        ],
-        monthlySlabs: [
-          { hours: "2 Hours / day", rate: "₹5,000 / month", badge: "Starter" },
-          { hours: "3 Hours / day", rate: "₹6,000 / month" },
-          { hours: "4 Hours / day", rate: "₹6,500 / month", badge: "Most Popular" },
-          { hours: "5 Hours / day", rate: "₹7,500 to ₹8,500 / month" },
-          { hours: "6 Hours / day", rate: "₹8,500 to ₹9,500 / month" },
-          { hours: "8 Hours / day", rate: "₹10,000 to ₹12,000 / month", badge: "Full Shift" },
-          { hours: "24 Hours (Live-in Domestic Helper)", rate: "₹17,000 to ₹19,000 / month", badge: "24hr Live-In" },
-        ],
+        singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
+        monthlySlabs: ALL_IN_ONE_MONTHLY_EN,
       },
       hi: {
         priceTag: "₹5,000/माह",
-        singleDayHourly: [
-          { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹798", badge: "न्यूनतम 2 घंटे", note: "सफाई + बर्तन / कुकिंग (न्यूनतम 2 घंटे अनिवार्य)" },
-          { hours: "3 घंटे", rate: "₹1,197", note: "सफाई + खाना + बर्तन + कपड़े" },
-          { hours: "4 घंटे (हाफ-डे)", rate: "₹1,596", note: "हाफ-डे सभी काम" },
-          { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "संपूर्ण घरेलू व कुकिंग सहायता" },
-        ],
-        monthlySlabs: [
-          { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर" },
-          { hours: "3 घंटे / दिन", rate: "₹6,000 / माह" },
-          { hours: "4 घंटे / दिन", rate: "₹6,500 / माह", badge: "सबसे लोकप्रिय" },
-          { hours: "5 घंटे / दिन", rate: "₹7,500 से ₹8,500 / माह" },
-          { hours: "6 घंटे / दिन", rate: "₹8,500 से ₹9,500 / माह" },
-          { hours: "8 घंटे / दिन", rate: "₹10,000 से ₹12,000 / माह", badge: "फुल शिफ्ट" },
-          { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: "₹17,000 से ₹19,000 / माह", badge: "24hr लाइव-इन" },
-        ],
+        singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
+        monthlySlabs: ALL_IN_ONE_MONTHLY_HI,
       },
     },
     metro: {
       en: {
         priceTag: "₹5,000/mo",
-        singleDayHourly: [
-          { hours: "2 Hours (Minimum Booking)", rate: "₹798", badge: "Min 2 hrs", note: "Cleaning + Dishes / Cooking (Min 2 hrs required)" },
-          { hours: "3 Hours", rate: "₹1,197", note: "Cleaning + Cooking + Dishes + Laundry" },
-          { hours: "4 Hours (Half Day)", rate: "₹1,596", note: "Half-Day Multi-Task Help" },
-          { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Complete Home & Cooking Help" },
-        ],
-        monthlySlabs: [
-          { hours: "2 Hours / day", rate: "₹5,000 / month", badge: "Starter" },
-          { hours: "3 Hours / day", rate: "₹6,000 / month" },
-          { hours: "4 Hours / day", rate: "₹7,000 / month", badge: "Most Popular" },
-          { hours: "5 Hours / day", rate: "₹8,000 to ₹9,000 / month" },
-          { hours: "6 Hours / day", rate: "₹9,000 to ₹10,000 / month" },
-          { hours: "8 Hours / day", rate: "₹12,000 to ₹13,000 / month", badge: "Full Shift" },
-          { hours: "24 Hours (Live-in Domestic Helper)", rate: "₹21,000 to ₹22,000 / month", badge: "24hr Live-In" },
-        ],
+        singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
+        monthlySlabs: ALL_IN_ONE_MONTHLY_EN,
       },
       hi: {
         priceTag: "₹5,000/माह",
-        singleDayHourly: [
-          { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹798", badge: "न्यूनतम 2 घंटे", note: "सफाई + बर्तन / कुकिंग (न्यूनतम 2 घंटे अनिवार्य)" },
-          { hours: "3 घंटे", rate: "₹1,197", note: "सफाई + खाना + बर्तन + कपड़े" },
-          { hours: "4 घंटे (हाफ-डे)", rate: "₹1,596", note: "हाफ-डे सभी काम" },
-          { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "संपूर्ण घरेलू व कुकिंग सहायता" },
-        ],
-        monthlySlabs: [
-          { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर" },
-          { hours: "3 घंटे / दिन", rate: "₹6,000 / माह" },
-          { hours: "4 घंटे / दिन", rate: "₹7,000 / माह", badge: "सबसे लोकप्रिय" },
-          { hours: "5 घंटे / दिन", rate: "₹8,000 से ₹9,000 / माह" },
-          { hours: "6 घंटे / दिन", rate: "₹9,000 से ₹10,000 / माह" },
-          { hours: "8 घंटे / दिन", rate: "₹12,000 से ₹13,000 / माह", badge: "फुल शिफ्ट" },
-          { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: "₹21,000 से ₹22,000 / माह", badge: "24hr लाइव-इन" },
-        ],
+        singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
+        monthlySlabs: ALL_IN_ONE_MONTHLY_HI,
       },
     },
   },
@@ -702,25 +658,9 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "100% Police & Aadhaar verified staff"
     ],
     equipmentNotice: "Please provide all necessary equipments, detergents, broom, mop and cooking ingredients for the helper.",
-    pricingTerms: "Base rate is ₹399/hr. Minimum 2 hours booking is mandatory for on-demand single-day domestic help. Maid and home cooking services are provided at the exact same transparent rates.",
-    singleDayHourly: [
-      { hours: "2 Hours (Minimum Booking)", rate: "₹798", badge: "Min 2 hrs", note: "Cleaning / Cooking 1 Meal (₹399/hr • Min 2 hrs)" },
-      { hours: "3 Hours", rate: "₹1,197", note: "Cleaning + Cooking + Dishes" },
-      { hours: "4 Hours (Half Day)", rate: "₹1,596", note: "Half-Day Maid / Cook" },
-      { hours: "5 Hours", rate: "₹1,995", note: "Deep Routine Help" },
-      { hours: "Full Day Work (8-9 hrs)", rate: "₹3,192", note: "Housekeeping + Cooking" }
-    ],
-    monthlySlabs: [
-      { hours: "1 to 1.5 Hours / day", rate: "₹2,000 – ₹3,500 / mo", badge: "Part-Time", note: "Sweeping, Mopping or Utensil Scrub" },
-      { hours: "2 Hours / day", rate: "₹5,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
-      { hours: "Home Cook (1 Meal Daily)", rate: "₹2,500 – ₹4,500 / mo", badge: "Cook (1 Time)", note: "Fresh Lunch or Dinner (Veg / Non-Veg)" },
-      { hours: "Home Cook (2 Meals Daily)", rate: "₹4,500 – ₹7,500 / mo", badge: "Cook (2 Times)", note: "Both Lunch + Dinner Preparation" },
-      { hours: "3 Hours / day", rate: "₹6,000 / mo", note: "Full Cleaning + Home Cooking" },
-      { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
-      { hours: "5 to 6 Hours / day", rate: "₹7,500 – ₹10,500 / mo", note: "Deep Routine Help & Chores" },
-      { hours: "8 to 10 Hours / day", rate: "₹9,000 – ₹14,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
-      { hours: "24 Hours Live-In Maid", rate: "₹16,000 – ₹25,000 / mo", badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" }
-    ],
+    pricingTerms: "On-demand single-day hourly service starts at ₹799 (Min 2 hrs) with combo savings on 4+ hrs. Monthly home cooks start at ₹2,000/mo (1 meal, 1 person; +₹1,500/extra person) and ₹3,000/mo (2 meals, 1 person; +₹2,000/extra adult).",
+    singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
+    monthlySlabs: HOUSE_MAID_MONTHLY_EN,
     inclusionTabs: [
       COMMON_DOMESTIC_INCLUSION_TABS[0], // Housekeeping
       COMMON_DOMESTIC_INCLUSION_TABS[1], // Dishes
@@ -739,25 +679,9 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         "100% पुलिस व आधार सत्यापित स्टाफ"
       ],
       equipmentNotice: "कृपया मेड/कुक के लिए झाड़ू, पोछा, बाल्टी, सर्फ व राशन सामग्री उपलब्ध कराएं।",
-      pricingTerms: "सिंगल डे ऑन-डिमांड घरेलू सहायता के लिए बेस रेट ₹399/घंटा है और न्यूनतम 2 घंटे की बुकिंग अनिवार्य है। मेड और कुक दोनों सेवाएं समान पारदर्शी दरों पर उपलब्ध हैं।",
-      singleDayHourly: [
-        { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹798", badge: "न्यूनतम 2 घंटे", note: "सफाई / 1 समय का खाना (₹399/घंटा • न्यूनतम 2 घंटे)" },
-        { hours: "3 घंटे", rate: "₹1,197", note: "सफाई + खाना + बर्तन" },
-        { hours: "4 घंटे (हाफ-डे)", rate: "₹1,596", note: "हाफ-डे मेड / कुक" },
-        { hours: "5 घंटे", rate: "₹1,995", note: "विस्तृत सहायता" },
-        { hours: "फुल डे वर्क (8-9 घंटे)", rate: "₹3,192", note: "सफाई व कुकिंग सहायता" }
-      ],
-      monthlySlabs: [
-        { hours: "1 से 1.5 घंटे / दिन", rate: "₹2,000 – ₹3,500 / माह", badge: "पार्ट-टाइम", note: "झाड़ू-पोछा या बर्तन मांजना" },
-        { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
-        { hours: "घरेलू कुक (1 समय भोजन)", rate: "₹2,500 – ₹4,500 / माह", badge: "कुक (1 समय)", note: "दोपहर या रात का ताजा खाना" },
-        { hours: "घरेलू कुक (दोनों समय भोजन)", rate: "₹4,500 – ₹7,500 / माह", badge: "कुक (2 समय)", note: "दोपहर व रात का खाना" },
-        { hours: "3 घंटे / दिन", rate: "₹6,000 / माह", note: "पूरी सफाई + कुकिंग" },
-        { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
-        { hours: "5 से 6 घंटे / दिन", rate: "₹7,500 से ₹10,500 / माह", note: "विस्तृत दैनिक कामकाज" },
-        { hours: "8 से 10 घंटे / दिन", rate: "₹9,000 से ₹14,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
-        { hours: "24 घंटे लाइव-इन मेड", rate: "₹16,000 से ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" }
-      ]
+      pricingTerms: "सिंगल डे ऑन-डिमांड सेवा ₹799 (न्यूनतम 2 घंटे) से शुरू है व 4+ घंटों पर बचत छूट उपलब्ध है। मासिक कुक ₹2,000/माह (1 समय, 1 व्यक्ति; +₹1,500 प्रति अतिरिक्त व्यक्ति) व ₹3,000/माह (2 समय, 1 व्यक्ति; +₹2,000 प्रति अतिरिक्त वयस्क) से शुरू हैं।",
+      singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
+      monthlySlabs: HOUSE_MAID_MONTHLY_HI,
     },
   },
   {
@@ -777,22 +701,8 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     ],
     equipmentNotice: "Please provide all necessary equipments, detergents, broom, mop, cooking ingredients and washing supplies.",
     pricingTerms: "These are all prices for a 50% maid 1 month salary one-time service charges with agreement of 3 months free replacement.",
-    singleDayHourly: [
-      { hours: "2 Hours (Minimum Booking)", rate: "₹798", badge: "Min 2 hrs", note: "Cleaning + Dishes / Cooking (Min 2 hrs required)" },
-      { hours: "3 Hours", rate: "₹1,197", note: "Cleaning + Cooking + Dishes + Laundry" },
-      { hours: "4 Hours (Half Day)", rate: "₹1,596", note: "Half-Day Multi-Task Help" },
-      { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Complete Home & Cooking Help" }
-    ],
-    monthlySlabs: [
-      { hours: "2 Hours / day", rate: "₹5,000 / month", badge: "Starter" },
-      { hours: "3 Hours / day", rate: "₹6,000 / month" },
-      { hours: "4 Hours / day", rate: "₹6,500 – ₹7,000 / month", badge: "Most Popular" },
-      { hours: "5 Hours / day", rate: "₹7,500 to ₹9,000 / month" },
-      { hours: "6 Hours / day", rate: "₹8,500 to ₹10,000 / month" },
-      { hours: "7 Hours / day", rate: "₹9,500 to ₹11,000 / month" },
-      { hours: "8 Hours / day", rate: "₹10,000 to ₹13,000 / month", badge: "Full Shift" },
-      { hours: "24 Hours (Live-in Domestic Helper)", rate: "₹17,000 to ₹22,000 / month", badge: "24hr Live-In" }
-    ],
+    singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
+    monthlySlabs: ALL_IN_ONE_MONTHLY_EN,
     inclusionTabs: [
       COMMON_DOMESTIC_INCLUSION_TABS[0], // Housekeeping
       COMMON_DOMESTIC_INCLUSION_TABS[1], // Dishes
@@ -811,22 +721,8 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       ],
       equipmentNotice: "कृपया बर्तन धोने का साबुन, वाशिंग पाउडर, झाड़ू, पोछा व राशन सामग्री उपलब्ध कराएं।",
       pricingTerms: "3 महीने के अनुबंध के साथ 50% एकमुश्त सेवा शुल्क व 3 महीने तक मुफ्त रिप्लेसमेंट।",
-      singleDayHourly: [
-        { hours: "2 घंटे (न्यूनतम बुकिंग)", rate: "₹798", badge: "न्यूनतम 2 घंटे", note: "सफाई + बर्तन / कुकिंग (न्यूनतम 2 घंटे अनिवार्य)" },
-        { hours: "3 घंटे", rate: "₹1,197", note: "सफाई + खाना + बर्तन + कपड़े" },
-        { hours: "4 घंटे (हाफ-डे)", rate: "₹1,596", note: "हाफ-डे सभी काम" },
-        { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "संपूर्ण घरेलू व कुकिंग सहायता" }
-      ],
-      monthlySlabs: [
-        { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर" },
-        { hours: "3 घंटे / दिन", rate: "₹6,000 / माह" },
-        { hours: "4 घंटे / दिन", rate: "₹6,500 – ₹7,000 / माह", badge: "सबसे लोकप्रिय" },
-        { hours: "5 घंटे / दिन", rate: "₹7,500 से ₹9,000 / माह" },
-        { hours: "6 घंटे / दिन", rate: "₹8,500 से ₹10,000 / माह" },
-        { hours: "7 घंटे / दिन", rate: "₹9,500 से ₹11,000 / माह" },
-        { hours: "8 घंटे / दिन", rate: "₹10,000 से ₹13,000 / माह", badge: "फुल शिफ्ट" },
-        { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: "₹17,000 से ₹22,000 / माह", badge: "24hr लाइव-इन" }
-      ]
+      singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
+      monthlySlabs: ALL_IN_ONE_MONTHLY_HI,
     },
   },
   {

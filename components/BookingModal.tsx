@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   X,
   Sparkles,
@@ -487,6 +488,35 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <span>•</span>
                 <span className="font-medium">Zero Advance Payment</span>
               </div>
+
+              {/* DPDP & Google Ads Consent Note */}
+              <p className="text-[10px] text-slate-400 dark:text-slate-500 text-center leading-snug">
+                {language === "hi" ? (
+                  <>
+                    सबमिट करके आप सेवा कॉलबैक के लिए अपनी सहमति देते हैं। देखें{" "}
+                    <Link href="/privacy-policy" onClick={onClose} className="underline hover:text-primary dark:hover:text-emerald-400">
+                      गोपनीयता नीति
+                    </Link>{" "}
+                    और{" "}
+                    <Link href="/terms" onClick={onClose} className="underline hover:text-primary dark:hover:text-emerald-400">
+                      नियम व शर्तें
+                    </Link>
+                    ।
+                  </>
+                ) : (
+                  <>
+                    By submitting, you consent to a service callback under our{" "}
+                    <Link href="/privacy-policy" onClick={onClose} className="underline hover:text-primary dark:hover:text-emerald-400">
+                      Privacy Policy
+                    </Link>{" "}
+                    &amp;{" "}
+                    <Link href="/terms" onClick={onClose} className="underline hover:text-primary dark:hover:text-emerald-400">
+                      Terms
+                    </Link>
+                    .
+                  </>
+                )}
+              </p>
             </div>
           </form>
         )}

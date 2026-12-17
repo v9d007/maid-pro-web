@@ -48,6 +48,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const routeCitySlug = pathParts.length > 0 && CITIES_DATA[pathParts[0]] ? pathParts[0] : null;
   const activeCity = routeCitySlug ? CITIES_DATA[routeCitySlug] : null;
 
+  const isLegalPage = pathname === "/privacy-policy" || pathname === "/terms";
+  const getNavHref = (id: string) =>
+    isLegalPage && id !== "contact" ? `/#${id}` : `#${id}`;
+
   const navLinks = [
     { id: "services", label: t.nav.homeServices },
     { id: "about", label: t.nav.aboutUs },
@@ -122,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 return (
                   <Link
                     key={link.id}
-                    href={`#${link.id}`}
+                    href={getNavHref(link.id)}
                     className={`transition-colors duration-200 py-1 ${
                       isActive
                         ? "text-primary dark:text-emerald-400 font-bold"
@@ -375,7 +379,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 return (
                   <Link
                     key={link.id}
-                    href={`#${link.id}`}
+                    href={getNavHref(link.id)}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between transition-colors ${
                       isActive
