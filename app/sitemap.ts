@@ -71,5 +71,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 4. Legal & Compliance Pages
+  ["privacy-policy", "terms"].forEach((legalPath) => {
+    routes.push({
+      url: `${baseUrl}/${legalPath}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/${legalPath}`,
+          hi: `${baseUrl}/${legalPath}`,
+        },
+      },
+    });
+  });
+
   return routes;
 }

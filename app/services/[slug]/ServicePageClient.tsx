@@ -416,12 +416,24 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ pageInfo, 
                         : "border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 hover:bg-white"
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs text-slate-800 dark:text-slate-200">
-                        {slab.hours}
-                      </span>
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">
+                          {slab.hours}
+                        </span>
+                        {slab.subtext && (
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
+                            {slab.subtext}
+                          </span>
+                        )}
+                        {slab.note && (
+                          <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium block mt-0.5">
+                            {slab.note}
+                          </span>
+                        )}
+                      </div>
                       {slab.badge && (
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 shrink-0">
                           {slab.badge}
                         </span>
                       )}

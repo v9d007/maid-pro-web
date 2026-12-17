@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, MessageCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Clock, ShieldCheck, BadgeCheck } from "lucide-react";
 import { FORMATTED_PHONE, BUSINESS_ADDRESS, getDirectWhatsAppChatLink } from "@/utils/whatsapp";
 import { ALL_CITIES, CityInfo } from "@/data/citiesData";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -35,9 +35,16 @@ export const Footer: React.FC<FooterProps> = ({ city }) => {
                   : "India's trusted platform for verified domestic helpers, cooks, and professional cleaning across Delhi NCR (Ghaziabad, Noida, Delhi), Agra, Kalyan Mumbai, Jaipur, Indore, and nearby cities."}
               </p>
 
-              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-semibold text-xs pt-0.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
-                <span>{language === "hi" ? "100% पुलिस-सत्यापित व प्रशिक्षित स्टाफ" : "100% Police-Verified & Trained Staff"}</span>
+              <div className="flex flex-col gap-2 pt-0.5">
+                <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-semibold text-xs">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
+                  <span>{language === "hi" ? "100% पुलिस-सत्यापित व प्रशिक्षित स्टाफ" : "100% Police-Verified & Trained Staff"}</span>
+                </div>
+
+                <div className="inline-flex w-fit items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-300 text-[11px] font-bold">
+                  <BadgeCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 flex-shrink-0" />
+                  <span>{language === "hi" ? "MSME पंजीकृत (भारत सरकार)" : "MSME Registered (Govt. of India)"}</span>
+                </div>
               </div>
             </div>
 
@@ -142,14 +149,28 @@ export const Footer: React.FC<FooterProps> = ({ city }) => {
 
           </div>
 
-          {/* Bottom Copyright */}
+          {/* Bottom Copyright & Legal Links */}
           <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-slate-600 dark:text-slate-400 text-[11px]">
             <div>
               © {new Date().getFullYear()} MaidPro. {t.footer.allRightsReserved}
             </div>
 
-            <div className="flex items-center gap-4">
-              <span>{t.footer.serviceAreas}</span>
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <Link
+                href="/privacy-policy"
+                className="font-semibold text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-emerald-400 transition underline-offset-2 hover:underline"
+              >
+                {language === "hi" ? "गोपनीयता नीति (Privacy Policy)" : "Privacy Policy"}
+              </Link>
+              <span className="text-slate-300 dark:text-slate-700">•</span>
+              <Link
+                href="/terms"
+                className="font-semibold text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-emerald-400 transition underline-offset-2 hover:underline"
+              >
+                {language === "hi" ? "नियम एवं शर्तें (Terms)" : "Terms & Conditions"}
+              </Link>
+              <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
+              <span className="hidden md:inline">{t.footer.serviceAreas}</span>
             </div>
           </div>
 
