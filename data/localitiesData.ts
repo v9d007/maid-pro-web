@@ -59,6 +59,9 @@ function createLocalityInfo(
   } else if (citySlug === "bangalore") {
     customMetaTitle = `Maid & Cook Service in ${name}, Bangalore | Verified Housemaids & Nannies - MaidPro`;
     customMetaDesc = `Hire MyGate-ready, Aadhaar & Police-verified housemaids, cooks, nannies & senior care in ${name}, Bangalore (${pincode}). 3-day working trial & 90-day replacement. Call/WhatsApp: +91 93210 34262.`;
+  } else if (citySlug === "indore") {
+    customMetaTitle = `Maid & Cook Service in ${name}, Indore | Verified Maids & Nannies - MaidPro`;
+    customMetaDesc = `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24hr live-in maids, babysitters & deep cleaning in ${name}, Indore (${pincode}). Starting ₹5,000/mo 2-hr maid & ₹2,000/mo cook. Call/WhatsApp: +91 93210 34262.`;
   } else if (["ghaziabad", "noida", "greater-noida", "delhi"].includes(citySlug)) {
     customMetaTitle = `Maid Service in ${name}, ${city.name} | Verified Maids, Cooks & 24hr Nannies - MaidPro`;
     customMetaDesc = `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24hr live-in maids, babysitters & Japa care in ${name}, ${city.name} (${pincode}). Free trial & replacement guarantee. Call/WhatsApp: +91 93210 34262.`;

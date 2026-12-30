@@ -206,12 +206,13 @@ export const CityPageClient: React.FC<CityPageClientProps> = ({ city }) => {
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {city.localities.map((loc) => (
-                      <span
+                      <Link
                         key={loc.slug}
-                        className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
+                        href={`/${city.slug}/${loc.slug}`}
+                        className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-primary/10 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-700 hover:text-primary dark:text-slate-300 dark:hover:text-emerald-300 font-medium transition"
                       >
                         {isHindi ? loc.hiName : loc.name}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                 </div>

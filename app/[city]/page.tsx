@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CITIES_DATA, ALL_CITIES, CityInfo } from "@/data/citiesData";
 import { CityPageClient } from "./CityPageClient";
+import { SITE_URL } from "@/utils/site";
 
 interface CityPageProps {
   params: Promise<{
@@ -158,12 +159,12 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     description,
     keywords,
     alternates: {
-      canonical: `https://maidprosolution4you.in/${city.slug}`,
+      canonical: `${SITE_URL}/${city.slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://maidprosolution4you.in/${city.slug}`,
+      url: `${SITE_URL}/${city.slug}`,
       siteName: "Maid Pro Solution 4 You",
       locale: "en_IN",
       type: "website",
@@ -182,11 +183,11 @@ export default async function CityPage({ params }: CityPageProps) {
   const graphElements: Record<string, unknown>[] = [
     {
       "@type": "LocalBusiness",
-      "@id": `https://maidprosolution4you.in/${city.slug}#localbusiness`,
+      "@id": `${SITE_URL}/${city.slug}#localbusiness`,
       name: city.hasGbpVerification && city.gbpName ? city.gbpName : `Maid Pro Solution 4 You - ${city.name}`,
-      url: `https://maidprosolution4you.in/${city.slug}`,
-      logo: "https://maidprosolution4you.in/images/brand/logo.png",
-      image: "https://maidprosolution4you.in/images/services/deep_clean.jpg",
+      url: `${SITE_URL}/${city.slug}`,
+      logo: `${SITE_URL}/images/brand/logo.png`,
+      image: `${SITE_URL}/images/services/deep_clean.jpg`,
       description: city.description,
       telephone: city.phone,
       priceRange: "₹₹",
@@ -234,13 +235,13 @@ export default async function CityPage({ params }: CityPageProps) {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://maidprosolution4you.in",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: city.name,
-          item: `https://maidprosolution4you.in/${city.slug}`,
+          item: `${SITE_URL}/${city.slug}`,
         },
       ],
     },

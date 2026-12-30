@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SERVICE_PAGES_DATA, ALL_SERVICE_PAGES } from "@/data/servicePagesData";
 import { SERVICES } from "@/data/services";
 import { ServicePageClient } from "./ServicePageClient";
+import { SITE_URL } from "@/utils/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,16 +25,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const url = `https://maidprosolution4you.in/services/${pageInfo.slug}`;
+  const url = `${SITE_URL}/services/${pageInfo.slug}`;
+  const targetCity = pageInfo.cityName || "Agra";
 
   return {
     title: pageInfo.metaTitle,
     description: pageInfo.metaDesc,
     keywords: [
       pageInfo.title,
-      `${pageInfo.title} Agra`,
+      `${pageInfo.title} ${targetCity}`,
       `Verified ${pageInfo.title}`,
-      `Best ${pageInfo.title} in Agra`,
+      `Best ${pageInfo.title} in ${targetCity}`,
       "Maid Pro Solution 4 You",
     ],
     alternates: {
@@ -59,59 +61,63 @@ export default async function ServicePage({ params }: Props) {
   }
 
   const service = SERVICES.find((s) => s.id === pageInfo.serviceId) || SERVICES[0];
+  const targetCity = pageInfo.cityName || "Agra";
+  const cityBreadcrumbItem = pageInfo.cityName
+    ? `${SITE_URL}/${pageInfo.cityName.toLowerCase()}#services`
+    : `${SITE_URL}/#services`;
 
   const schemaJson = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Service",
-        "@id": `https://maidprosolution4you.in/services/${pageInfo.slug}#service`,
+        "@id": `${SITE_URL}/services/${pageInfo.slug}#service`,
         name: pageInfo.title,
         description: pageInfo.metaDesc,
         provider: {
           "@type": "HomeAndConstructionBusiness",
           name: "Maid Pro Solution 4 You",
           telephone: "+919321034262",
-          url: "https://maidprosolution4you.in",
+          url: SITE_URL,
         },
         areaServed: {
           "@type": "City",
-          name: "Agra",
+          name: targetCity,
         },
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
-          price: "3000",
+          price: pageInfo.serviceId === "cooking" ? "2000" : "5000",
           availability: "https://schema.org/InStock",
         },
       },
       {
         "@type": "BreadcrumbList",
-        "@id": `https://maidprosolution4you.in/services/${pageInfo.slug}#breadcrumb`,
+        "@id": `${SITE_URL}/services/${pageInfo.slug}#breadcrumb`,
         itemListElement: [
           {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://maidprosolution4you.in",
+            item: SITE_URL,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Services",
-            item: "https://maidprosolution4you.in/#services",
+            name: pageInfo.cityName ? `${pageInfo.cityName} Services` : "Services",
+            item: cityBreadcrumbItem,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: pageInfo.title,
-            item: `https://maidprosolution4you.in/services/${pageInfo.slug}`,
+            item: `${SITE_URL}/services/${pageInfo.slug}`,
           },
         ],
       },
       {
         "@type": "FAQPage",
-        "@id": `https://maidprosolution4you.in/services/${pageInfo.slug}#faqs`,
+        "@id": `${SITE_URL}/services/${pageInfo.slug}#faqs`,
         mainEntity: pageInfo.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,

@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next';
 import { ALL_CITIES } from '@/data/citiesData';
 import { ALL_SERVICE_PAGES } from '@/data/servicePagesData';
+import { SITE_URL } from '@/utils/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://maidprosolution4you.in';
+  const baseUrl = SITE_URL;
   const currentDate = new Date();
 
   // 1. Homepage
