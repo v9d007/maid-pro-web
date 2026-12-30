@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const isKalyan = data.citySlug === "kalyan-mumbai";
   const isBangalore = data.citySlug === "bangalore";
+  const isIndore = data.citySlug === "indore";
   const isNcr = ["ghaziabad", "noida", "greater-noida", "delhi"].includes(data.citySlug);
 
   const keywords = isKalyan
@@ -66,6 +67,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           `Senior care attendant ${data.name}`,
           `MyGate verified maid ${data.name}`,
           `Maid agency in ${data.name} Sarjapur Road`,
+        ]
+      : isIndore
+      ? [
+          `Maid service in ${data.name} Indore`,
+          `Housemaid in ${data.name} Indore`,
+          `Home cook in ${data.name} Indore`,
+          `Part time maid in ${data.name} Indore`,
+          `Full day maid in ${data.name}`,
+          `24 hour live-in maid ${data.name} Indore`,
+          `Babysitter and nanny in ${data.name}`,
+          `Japa maid in ${data.name} Indore`,
+          `Elderly care attendant ${data.name}`,
+          `Deep cleaning ${data.name} Indore`,
+          `Maid agency ${data.name} Indore`,
         ]
       : isNcr
       ? [

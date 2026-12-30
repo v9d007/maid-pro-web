@@ -22,14 +22,11 @@ import {
   Check,
   Star,
   MapPin,
-  ChevronDown,
 } from "lucide-react";
-import { ServiceItem, PricingSlab, InclusionTab, getServiceDetails, getCityTier } from "@/data/services";
-import { ALL_CITIES } from "@/data/citiesData";
+import { ServiceItem, PricingSlab, InclusionTab, getServiceDetails } from "@/data/services";
 import { generateServiceBookingWhatsAppLink } from "@/utils/whatsapp";
 import { useLanguage } from "@/context/LanguageContext";
 import { trackEvent } from "@/utils/analytics";
-import { DynamicComboCalculator } from "@/components/DynamicComboCalculator";
 
 interface ServiceDetailModalProps {
   isOpen: boolean;
@@ -60,16 +57,10 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   cityOrLocality,
 }) => {
   const { language, t } = useLanguage();
-  const [pricingMode, setPricingMode] = useState<"monthly" | "single_day" | "combo">("monthly");
+  const [pricingMode, setPricingMode] = useState<"monthly" | "single_day">("monthly");
   const [selectedSlabIndex, setSelectedSlabIndex] = useState<number>(0);
   const [activeTabId, setActiveTabId] = useState<string>("");
-  const [activeCitySelection, setActiveCitySelection] = useState<string>(cityOrLocality || "all_india");
-
-  useEffect(() => {
-    if (cityOrLocality) {
-      setActiveCitySelection(cityOrLocality);
-    }
-  }, [cityOrLocality]);
+  const activeCitySelection = cityOrLocality || "all_india";
 
   useEffect(() => {
     if (service && isOpen) {
@@ -259,36 +250,14 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 </h3>
               </div>
 
-              {/* Location Selector Pill */}
-              <div className="flex items-center gap-1.5 self-start sm:self-auto">
-                <div className="relative inline-flex items-center">
-                  <MapPin className="w-3.5 h-3.5 text-primary dark:text-emerald-400 absolute left-2.5 pointer-events-none" />
-                  <select
-                    value={activeCitySelection}
-                    onChange={(e) => setActiveCitySelection(e.target.value)}
-                    className="appearance-none bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-bold pl-8 pr-7 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 shadow-2xs hover:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary cursor-pointer transition"
-                    aria-label="Select location for pricing"
-                  >
-                    <option value="all_india">
-                      {language === "hi" ? "🇮🇳 अखिल भारतीय (मूल्य सीमा)" : "🇮🇳 All-India (Price Range)"}
-                    </option>
-                    {ALL_CITIES.map((c) => {
-                      const tier = getCityTier(c.slug);
-                      const tierLabel =
-                        tier === "bangalore"
-                          ? (language === "hi" ? "बेंगलुरु दर" : "Bengaluru Rate")
-                          : tier === "metro"
-                            ? (language === "hi" ? "मेट्रो दर" : "Metro Rate")
-                            : (language === "hi" ? "मानक दर" : "Standard Rate");
-                      return (
-                        <option key={c.slug} value={c.name}>
-                          {language === "hi" ? c.hiName : c.name} ({tierLabel})
-                        </option>
-                      );
-                    })}
-                  </select>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2 pointer-events-none" />
-                </div>
+              {/* Active Global Location Badge (synced with page/header selection) */}
+              <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-2xs">
+                <MapPin className="w-3.5 h-3.5 text-primary dark:text-emerald-400 shrink-0" />
+                <span>
+                  {activeCitySelection === "all_india"
+                    ? (language === "hi" ? "अखिल भारतीय (मूल्य सीमा)" : "All-India (Price Range)")
+                    : activeCitySelection}
+                </span>
               </div>
             </div>
 
@@ -299,8 +268,8 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 <span>
                   {activeCitySelection === "all_india"
                     ? (language === "hi"
-                        ? "अखिल भारतीय मूल्य सीमा दिखाई जा रही है। शहर चुनें।"
-                        : "Showing Pan-India price range. Select city for exact rate.")
+                        ? "अखिल भारतीय मूल्य सीमा दिखाई जा रही है। सटीक दर हेतु ऊपर शहर चुनें।"
+                        : "Showing Pan-India price range. Choose your city in the top bar for exact rates.")
                     : (language === "hi"
                         ? `${activeCitySelection} हेतु 100% सत्यापित स्टाफ दरें`
                         : `Exact verified staff rates for ${activeCitySelection}`)}
@@ -332,33 +301,10 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                   >
                     {language === "hi" ? "प्रति घंटा / ऑन-डिमांड" : "Hourly / Single Day"}
                   </button>
-                  {(service.id === "house-maid-hourly" || service.id === "all-in-one-help") && (
-                    <button
-                      type="button"
-                      onClick={() => setPricingMode("combo")}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                        pricingMode === "combo"
-                          ? "bg-white dark:bg-slate-900 text-primary dark:text-emerald-400 shadow-xs"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-                      }`}
-                    >
-                      {language === "hi" ? "कस्टम कॉम्बो" : "Custom Combo"}
-                    </button>
-                  )}
                 </div>
               )}
             </div>
 
-            {pricingMode === "combo" && (service.id === "house-maid-hourly" || service.id === "all-in-one-help") ? (
-              <DynamicComboCalculator
-                compact
-                cityName={activeCitySelection === "all_india" ? undefined : activeCitySelection}
-                onOpenBooking={(srvName) => {
-                  onClose();
-                  onRequestCallback(srvName);
-                }}
-              />
-            ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
               {currentSlabs.map((slab, idx) => {
                 const isSelected = selectedSlabIndex === idx;
@@ -414,7 +360,6 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 );
               })}
             </div>
-            )}
 
             {/* Guarantee Terms */}
             {details.pricingTerms && (

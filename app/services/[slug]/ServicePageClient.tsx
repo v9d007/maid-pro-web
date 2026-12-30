@@ -67,7 +67,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ pageInfo, 
   const [pricingMode, setPricingMode] = useState<"monthly" | "hourly">(
     service.monthlySlabs && service.monthlySlabs.length > 0 ? "monthly" : "hourly"
   );
-  const [selectedCity, setSelectedCity] = useState<string>("all_india");
+  const [selectedCity, setSelectedCity] = useState<string>(pageInfo.cityName || "all_india");
   const [selectedSlabIndex, setSelectedSlabIndex] = useState(0);
 
   useEffect(() => {

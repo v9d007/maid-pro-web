@@ -27,13 +27,16 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
 
   const isKalyan = city.slug === "kalyan-mumbai";
   const isBangalore = city.slug === "bangalore";
+  const isIndore = city.slug === "indore";
   const isNcrCity = ["ghaziabad", "noida", "greater-noida", "delhi"].includes(city.slug);
 
   const title = isKalyan
     ? "Maid Service in Kalyan West & East | 100% Verified Housemaids, Cooks & Babysitter - MaidPro"
     : isBangalore
       ? "Maid & Cook Service in Bangalore (Kasavanahalli, Sarjapur Rd, HSR, Bellandur) | MaidPro"
-      : city.slug === "ghaziabad"
+      : isIndore
+        ? "Maid Service in Indore (Vijay Nagar, Palasia, Saket) | Verified Maids, Cooks & Nannies - MaidPro"
+        : city.slug === "ghaziabad"
         ? "Maid Service in Ghaziabad (Indirapuram, Vaishali, Vasundhara) | Verified Maids & Cooks - MaidPro"
         : city.slug === "noida"
           ? "Maid Service in Noida & Noida Extension | 100% Verified Housemaids, Cooks & Nannies - MaidPro"
@@ -47,7 +50,9 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     ? "Hire 100% Aadhaar & Police-verified housemaids, cooks (veg/non-veg), babysitters, 24-hr live-in maids & deep cleaning in Kalyan West, Kalyan East & Dombivli. Call/WhatsApp: +91 93210 34262."
     : isBangalore
       ? "Hire 100% Aadhaar & Police-verified housemaids, North/South Indian cooks, nannies, senior caregivers & 24-hr live-in helpers in Bangalore (Kasavanahalli, Sarjapur Road, Haralur, Bellandur, HSR & Whitefield). 3-day trial & 90-day replacement. Call/WhatsApp: +91 93210 34262."
-      : isNcrCity
+      : isIndore
+        ? "Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24-hr live-in maids, babysitters, Japa nannies & deep house cleaning in Indore (Vijay Nagar, Palasia, Saket Nagar, Mahalaxmi Nagar, Super Corridor & Rau). Starting ₹2,000/mo cook & ₹5,000/mo 2-hr maid. Call/WhatsApp: +91 93210 34262."
+        : isNcrCity
         ? `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24-hr live-in maids, babysitters & Japa nannies in ${city.name}. Zero advance before trial & free replacement guarantee. Call/WhatsApp: +91 93210 34262.`
         : `${city.tagline}. Hire police-verified housemaids, cooks, babysitters & patient attendants across ${city.name} with instant replacement and zero advance fee.`;
 
@@ -102,6 +107,21 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     "Deep house cleaning Bangalore",
   ];
 
+  const indoreKeywords = [
+    "Maid service in Indore",
+    "Housemaid in Vijay Nagar Indore",
+    "Maid agency in Indore",
+    "Home cook in Indore",
+    "Part time maid in Indore",
+    "Full day maid in Indore",
+    "24 hour live-in maid Indore",
+    "Babysitter and nanny in Indore",
+    "Japa maid in Indore",
+    "Elderly care attendant Indore",
+    "Deep house cleaning Indore",
+    "Aadhaar verified maid near me Indore",
+  ];
+
   const keywords = isKalyan
     ? [...kalyanKeywords, ...city.localities.map((loc) => `Maid in ${loc.name}`)]
     : isBangalore
@@ -110,7 +130,13 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
           ...city.localities.map((loc) => `Maid in ${loc.name} Bangalore`),
           ...city.localities.map((loc) => `Cook in ${loc.name} Bangalore`),
         ]
-      : isNcrCity
+      : isIndore
+        ? [
+            ...indoreKeywords,
+            ...city.localities.map((loc) => `Maid in ${loc.name} Indore`),
+            ...city.localities.map((loc) => `Cook in ${loc.name} Indore`),
+          ]
+        : isNcrCity
       ? [
           ...ncrKeywords,
           ...city.localities.map((loc) => `Maid in ${loc.name}`),

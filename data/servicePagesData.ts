@@ -1,6 +1,7 @@
 export interface ServicePageInfo {
   slug: string;
   serviceId: string;
+  cityName?: string;
   title: string;
   hiTitle: string;
   tagline: string;
@@ -193,6 +194,94 @@ export const SERVICE_PAGES_DATA: Record<string, ServicePageInfo> = {
       {
         question: "Can we conduct a skill test or trial cooking session?",
         answer: "Yes, we arrange an on-site commercial cooking trial session at your restaurant or hotel kitchen before you finalize the hiring."
+      }
+    ]
+  },
+  "house-maid-in-indore": {
+    slug: "house-maid-in-indore",
+    serviceId: "house-maid-hourly",
+    cityName: "Indore",
+    title: "House Maid & Home Cooking Service in Indore",
+    hiTitle: "इंदौर में घरेलू मेड व कुक सेवा",
+    tagline: "100% Aadhaar & Police-Verified Daily Housemaids & Home Cooks Across Indore",
+    hiTagline: "इंदौर के विजय नगर, पलासिया, साकेत और सुपर कॉरिडोर में 100% सत्यापित मेड व कुक",
+    heroHeadline: "Trusted & Verified House Maid & Cooking Service in Indore",
+    heroSubhead: "Hire background-verified daily housemaids, all-in-one helpers, and 24-hour live-in domestic staff across Vijay Nagar, Palasia, Saket Nagar, Mahalaxmi Nagar, Super Corridor & Bicholi Mardana with zero advance fee before trial.",
+    metaTitle: "House Maid & Cook in Indore (Vijay Nagar, Palasia) | Verified Helpers - MaidPro",
+    metaDesc: "Hire 100% Aadhaar & police-verified housemaids & cooks in Indore starting ₹5,000/mo (2 hrs) or ₹799 single-day. Serving Vijay Nagar, Palasia, Saket, Mahalaxmi Nagar & Rau.",
+    faqs: [
+      {
+        question: "What are the monthly charges for housemaids in Indore?",
+        answer: "In Indore, transparent monthly slabs are ₹5,000/mo (2 hrs), ₹6,000–₹7,000/mo (3 hrs), ₹7,000–₹8,000/mo (4 hrs), ₹8,000–₹10,000/mo (5–6 hrs), ₹11,000–₹14,000/mo (8–10 hrs), and ₹22,000–₹25,000/mo for 24-hr live-in house help."
+      },
+      {
+        question: "Which localities in Indore do you cover?",
+        answer: "We cover Vijay Nagar, Palasia, Saket Nagar, Super Corridor, Mahalaxmi Nagar (Nipania), Annapurna Road, Rau (Silicon City), Bengali Square, Rajendra Nagar, Bicholi Mardana, and Sudama Nagar."
+      },
+      {
+        question: "Do you offer a trial and free replacement in Indore?",
+        answer: "Yes! Every monthly placement starts with a candidate introduction and 3-day working trial, backed by a 3-month free replacement guarantee."
+      }
+    ]
+  },
+  "cook-in-indore": {
+    slug: "cook-in-indore",
+    serviceId: "house-maid-hourly",
+    cityName: "Indore",
+    title: "Home Cook & Kitchen Helper Service in Indore",
+    hiTitle: "इंदौर में घरेलू रसोइया व कुक सेवा",
+    tagline: "Hygienic Pure-Veg (Malwa / Jain) & North Indian Home Cooks in Indore",
+    hiTagline: "इंदौर में शुद्ध शाकाहारी (मालवा/जैन) व नॉर्थ इंडियन घरेलू कुक — ₹2,000/माह से शुरू",
+    heroHeadline: "Experienced & Hygienic Home Cooks in Indore",
+    heroSubhead: "Hire verified home cooks for fresh breakfast, tiffin, lunch, and dinner across Vijay Nagar, Palasia, Saket Nagar, Mahalaxmi Nagar, Super Corridor, and Bicholi Mardana.",
+    metaTitle: "Home Cook in Indore | Veg, Jain & North Indian Cooks from ₹2,000/mo - MaidPro",
+    metaDesc: "Hire verified home cooks in Indore from ₹2,000/mo (1 meal, 1 person; +₹1,500/extra person) and ₹3,000/mo (2 meals, 1 person; +₹2,000/extra adult). Cooking trial & free replacement.",
+    faqs: [
+      {
+        question: "What are monthly home cook charges in Indore?",
+        answer: "Dedicated Home Cook plans in Indore start at ₹2,000/month for 1 meal daily (1 person base; +₹1,500 per extra person) and ₹3,000/month for 2 meals daily (1 person base; +₹2,000 per extra adult)."
+      },
+      {
+        question: "Do your Indore cooks prepare pure vegetarian and Jain meals?",
+        answer: "Yes, we match families with experienced pure-veg, Jain, and Malwa/North Indian home cooks who follow strict kitchen hygiene."
+      }
+    ]
+  },
+  "babysitter-in-indore": {
+    slug: "babysitter-in-indore",
+    serviceId: "baby-nanny-care",
+    cityName: "Indore",
+    title: "Babysitter, Nanny & Japa Maid Care in Indore",
+    hiTitle: "इंदौर में बेबीसिटर, नानी व जापा मेड सेवा",
+    tagline: "Caring, Verified Infant Nannies, Day Babysitters & Postnatal Japa Maids in Indore",
+    hiTagline: "इंदौर में शिशु देखभाल, डे नानी और जच्चा-बच्चा (जापा) सेवा",
+    heroHeadline: "Trusted Babysitters, Nannies & Japa Maids in Indore",
+    heroSubhead: "Hire loving, Aadhaar-verified babysitters, part-time nannies, full-day child caretakers, and experienced Japa maids across Vijay Nagar, Palasia, Saket, Mahalaxmi Nagar & Bicholi Mardana.",
+    metaTitle: "Babysitter, Nanny & Japa Maid in Indore | Verified Caregivers - MaidPro",
+    metaDesc: "Hire verified babysitters, 8–10 hr nannies, 24-hr live-in nannies (₹23,000–₹25,000/mo) & Japa maids in Indore with 3-day trial & 3-month free replacement.",
+    faqs: [
+      {
+        question: "What is the cost of a 24-hr live-in nanny or Japa maid in Indore?",
+        answer: "In Indore, 4-hr part-time nannies start at ₹6,000–₹7,500/mo, 8–10 hr day nannies cost ₹10,000–₹12,000/mo, 24-hr live-in nannies cost ₹23,000–₹25,000/mo, and specialized Japa maids cost ₹23,000–₹28,000/mo."
+      }
+    ]
+  },
+  "deep-cleaning-indore": {
+    slug: "deep-cleaning-indore",
+    serviceId: "deep-clean",
+    cityName: "Indore",
+    title: "Deep House & Shifting Cleaning in Indore",
+    hiTitle: "इंदौर में डीप हाउस व शिफ्टिंग क्लीनिंग सेवा",
+    tagline: "Complete 1 BHK to 4 BHK Deep Home, Kitchen, Bathroom & Move-In Cleaning in Indore",
+    hiTagline: "इंदौर में 1 BHK से 4 BHK घर, किचन, बाथरूम व मूव-इन डीप क्लीनिंग",
+    heroHeadline: "Professional Deep House & Shifting Cleaning in Indore",
+    heroSubhead: "Book transparent full-home, kitchen degreasing, bathroom descaling, and move-in shifting cleaning across Vijay Nagar, Palasia, Super Corridor, Mahalaxmi Nagar & Rau.",
+    metaTitle: "Deep House & Move-In Cleaning in Indore | Starts ₹1,499 - MaidPro",
+    metaDesc: "Book deep house cleaning & move-in shifting cleaning in Indore starting ₹1,499 (1 BHK), ₹2,199 (2 BHK), ₹2,999 (3 BHK). Kitchen & bathroom sanitization across Indore.",
+    faqs: [
+      {
+        question: "How much does 2 BHK or 3 BHK deep house cleaning cost in Indore?",
+        answer: "Full home deep cleaning in Indore costs ₹1,499 (1 BHK), ₹2,199 (2 BHK), ₹2,999 (3 BHK), ₹3,999 (4 BHK/Villa), Kitchen deep clean ₹999, and Bathroom ₹599/bath."
       }
     ]
   }
