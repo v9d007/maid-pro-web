@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ALL_LOCALITIES, getLocalityBySlug } from "@/data/localitiesData";
 import { CITIES_DATA } from "@/data/citiesData";
 import { LocalityPageClient } from "./LocalityPageClient";
+import { SITE_URL } from "@/utils/site";
 
 interface Props {
   params: Promise<{
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const url = `https://maidprosolution4you.in/${data.citySlug}/${data.slug}`;
+  const url = `${SITE_URL}/${data.citySlug}/${data.slug}`;
 
   const isKalyan = data.citySlug === "kalyan-mumbai";
   const isBangalore = data.citySlug === "bangalore";
@@ -136,12 +137,12 @@ export default async function LocalityPage({ params }: Props) {
   const graphElements: Record<string, unknown>[] = [
     {
       "@type": "HomeAndConstructionBusiness",
-      "@id": `https://maidprosolution4you.in/${data.citySlug}/${data.slug}#business`,
+      "@id": `${SITE_URL}/${data.citySlug}/${data.slug}#business`,
       name: `Maid Pro Solution 4 You - ${data.name}, ${data.cityName}`,
       description: data.description,
       telephone: "+919321034262",
       email: "maidprosolution@gmail.com",
-      url: `https://maidprosolution4you.in/${data.citySlug}/${data.slug}`,
+      url: `${SITE_URL}/${data.citySlug}/${data.slug}`,
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
@@ -181,19 +182,19 @@ export default async function LocalityPage({ params }: Props) {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://maidprosolution4you.in",
+          item: SITE_URL,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: data.cityName,
-          item: `https://maidprosolution4you.in/${data.citySlug}`,
+          item: `${SITE_URL}/${data.citySlug}`,
         },
         {
           "@type": "ListItem",
           position: 3,
           name: data.name,
-          item: `https://maidprosolution4you.in/${data.citySlug}/${data.slug}`,
+          item: `${SITE_URL}/${data.citySlug}/${data.slug}`,
         },
       ],
     },

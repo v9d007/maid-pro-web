@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { SITE_URL } from "@/utils/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -27,15 +28,15 @@ export const metadata: Metadata = {
     "Maid Pro Solution 4 You",
   ],
   authors: [{ name: "Maid Pro Solution 4 You" }],
-  metadataBase: new URL("https://maidprosolution4you.in"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "https://maidprosolution4you.in",
+    canonical: SITE_URL,
   },
   openGraph: {
     title: "Maid Pro Solution 4 You | Verified Domestic Staff & Cleaning in Agra",
     description:
       "100% Police-verified housemaids, cooks, babysitters & deep cleaning in Agra. Instant free replacement & transparent pricing.",
-    url: "https://maidprosolution4you.in",
+    url: SITE_URL,
     siteName: "Maid Pro Solution 4 You",
     locale: "en_IN",
     type: "website",
@@ -120,13 +121,13 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "HomeAndConstructionBusiness",
-                  "@id": "https://maidprosolution4you.in/#business",
+                  "@id": `${SITE_URL}/#business`,
                   "name": "Maid Pro Solution 4 You",
                   "description": "Aadhaar & Police-verified housemaids, cooks, babysitters & deep cleaning experts in Agra. 24/7 service with instant free replacement and transparent rates.",
-                  "image": "https://maidprosolution4you.in/images/services/all_in_one.jpg",
+                  "image": `${SITE_URL}/images/services/all_in_one.jpg`,
                   "telephone": "+919321034262",
                   "email": "maidprosolution@gmail.com",
-                  "url": "https://maidprosolution4you.in",
+                  "url": SITE_URL,
                   "priceRange": "₹₹",
                   "address": {
                     "@type": "PostalAddress",
@@ -204,7 +205,7 @@ export default function RootLayout({
                 },
                 {
                   "@type": "FAQPage",
-                  "@id": "https://maidprosolution4you.in/#faqs",
+                  "@id": `${SITE_URL}/#faqs`,
                   "mainEntity": [
                     {
                       "@type": "Question",
