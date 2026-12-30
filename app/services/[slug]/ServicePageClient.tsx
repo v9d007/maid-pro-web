@@ -361,11 +361,20 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ pageInfo, 
                   <option value="all_india">
                     {isHindi ? "🇮🇳 अखिल भारतीय (मूल्य सीमा)" : "🇮🇳 All-India (Price Range)"}
                   </option>
-                  {ALL_CITIES.map((c) => (
-                    <option key={c.slug} value={c.name}>
-                      {isHindi ? c.hiName : c.name} ({getCityTier(c.slug) === "metro" ? (isHindi ? "मेट्रो दर" : "Metro Rate") : (isHindi ? "मानक दर" : "Standard Rate")})
-                    </option>
-                  ))}
+                  {ALL_CITIES.map((c) => {
+                    const tier = getCityTier(c.slug);
+                    const tierLabel =
+                      tier === "bangalore"
+                        ? (isHindi ? "बेंगलुरु दर" : "Bengaluru Rate")
+                        : tier === "metro"
+                          ? (isHindi ? "मेट्रो दर" : "Metro Rate")
+                          : (isHindi ? "मानक दर" : "Standard Rate");
+                    return (
+                      <option key={c.slug} value={c.name}>
+                        {isHindi ? c.hiName : c.name} ({tierLabel})
+                      </option>
+                    );
+                  })}
                 </select>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 pointer-events-none" />
               </div>

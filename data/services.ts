@@ -52,7 +52,7 @@ export interface ServiceItem {
   };
 }
 
-export type CityTier = "tier2" | "metro" | "all_india";
+export type CityTier = "tier2" | "metro" | "bangalore" | "all_india";
 
 export function getCityTier(cityOrLocality?: string): CityTier {
   if (!cityOrLocality) return "all_india";
@@ -67,6 +67,47 @@ export function getCityTier(cityOrLocality?: string): CityTier {
     s === "your city"
   ) {
     return "all_india";
+  }
+  if (
+    s.includes("bangalore") ||
+    s.includes("bengaluru") ||
+    s.includes("kasavanahalli") ||
+    s.includes("kaikondrahalli") ||
+    s.includes("haralur") ||
+    s.includes("sarjapur") ||
+    s.includes("bellandur") ||
+    s.includes("hsr") ||
+    s.includes("whitefield") ||
+    s.includes("koramangala") ||
+    s.includes("electronic city") ||
+    s.includes("indiranagar")
+  ) {
+    return "bangalore";
+  }
+  if (
+    s.includes("agra") ||
+    s.includes("khandari") ||
+    s.includes("dayalbagh") ||
+    s.includes("bodla") ||
+    s.includes("sikandra") ||
+    s.includes("kamla") ||
+    s.includes("jaipur") ||
+    s.includes("vaishali nagar") ||
+    s.includes("mansarovar") ||
+    s.includes("malviya") ||
+    s.includes("gwalior") ||
+    s.includes("indore") ||
+    s.includes("vijay nagar") ||
+    s.includes("palasia") ||
+    s.includes("saket nagar") ||
+    s.includes("super corridor") ||
+    s.includes("aligarh") ||
+    s.includes("mathura") ||
+    s.includes("vrindavan") ||
+    s.includes("firozabad") ||
+    s.includes("hathras")
+  ) {
+    return "tier2";
   }
   if (
     s.includes("kalyan") ||
@@ -97,33 +138,9 @@ export function getCityTier(cityOrLocality?: string): CityTier {
     s.includes("saket") ||
     s.includes("greater kailash") ||
     s.includes("vasant kunj") ||
-    s.includes("ncr") ||
-    s.includes("jaipur") ||
-    s.includes("mansarovar") ||
-    s.includes("malviya")
+    s.includes("ncr")
   ) {
     return "metro";
-  }
-  if (
-    s.includes("agra") ||
-    s.includes("khandari") ||
-    s.includes("dayalbagh") ||
-    s.includes("bodla") ||
-    s.includes("sikandra") ||
-    s.includes("kamla") ||
-    s.includes("gwalior") ||
-    s.includes("indore") ||
-    s.includes("vijay nagar") ||
-    s.includes("palasia") ||
-    s.includes("saket") ||
-    s.includes("super corridor") ||
-    s.includes("aligarh") ||
-    s.includes("mathura") ||
-    s.includes("vrindavan") ||
-    s.includes("firozabad") ||
-    s.includes("hathras")
-  ) {
-    return "tier2";
   }
   return "all_india";
 }
@@ -150,26 +167,56 @@ const HOUSE_MAID_SINGLE_DAY_HI: PricingSlab[] = [
   { hours: "फुल डे वर्क (8 घंटे)", rate: "₹2,699", originalRate: "₹3,199", badge: "₹500 छूट", note: "सफाई व कुकिंग सहायता" },
 ];
 
-const HOUSE_MAID_MONTHLY_EN: PricingSlab[] = [
-  { hours: "2 Hours / day", rate: "₹5,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
-  { hours: "Home Cook (1 Meal • 1 Person)", rate: "₹2,000 / mo", badge: "+₹1,500 / extra", note: "+₹1,500 per extra person • Lunch or Dinner" },
-  { hours: "Home Cook (2 Meals • 1 Person)", rate: "₹3,000 / mo", badge: "+₹2,000 / adult", note: "+₹2,000 per extra adult • Lunch + Dinner" },
-  { hours: "3 Hours / day", rate: "₹6,000 – ₹7,000 / mo", note: "Full Cleaning + Home Cooking" },
-  { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
-  { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹10,000 / mo", note: "Deep Routine Help & Chores" },
-  { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
-  { hours: "24 Hours Live-In Maid", rate: "₹22,000 – ₹25,000 / mo", badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" },
+function buildHouseMaidMonthlyEn(liveInRate: string): PricingSlab[] {
+  return [
+    { hours: "2 Hours / day", rate: "₹5,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
+    { hours: "Home Cook (1 Meal • 1 Person)", rate: "₹2,000 / mo", badge: "+₹1,500 / extra", note: "+₹1,500 per extra person • Lunch or Dinner" },
+    { hours: "Home Cook (2 Meals • 1 Person)", rate: "₹3,000 / mo", badge: "+₹2,000 / adult", note: "+₹2,000 per extra adult • Lunch + Dinner" },
+    { hours: "3 Hours / day", rate: "₹6,000 – ₹7,000 / mo", note: "Full Cleaning + Home Cooking" },
+    { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
+    { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹10,000 / mo", note: "Deep Routine Help & Chores" },
+    { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
+    { hours: "24 Hours Live-In Maid", rate: liveInRate, badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" },
+  ];
+}
+
+function buildHouseMaidMonthlyHi(liveInRate: string): PricingSlab[] {
+  return [
+    { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
+    { hours: "घरेलू कुक (1 समय • 1 व्यक्ति)", rate: "₹2,000 / माह", badge: "+₹1,500 / अतिरिक्त", note: "+₹1,500 प्रति अतिरिक्त व्यक्ति • दोपहर या रात" },
+    { hours: "घरेलू कुक (2 समय • 1 व्यक्ति)", rate: "₹3,000 / माह", badge: "+₹2,000 / वयस्क", note: "+₹2,000 प्रति अतिरिक्त वयस्क • दोपहर + रात" },
+    { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,000 / माह", note: "पूरी सफाई + कुकिंग" },
+    { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
+    { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह", note: "विस्तृत दैनिक कामकाज" },
+    { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹14,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
+    { hours: "24 घंटे लाइव-इन मेड", rate: liveInRate, badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" },
+  ];
+}
+
+const BANGALORE_HOUSE_MAID_MONTHLY_EN: PricingSlab[] = [
+  { hours: "Sweeping, Mopping + Baths (1x/wk)", rate: "₹3,500 – ₹4,500 / mo", badge: "1/2/3 BHK", note: "1 BHK: ₹3,500 • 2 BHK: ₹4,000 • 3 BHK: ₹4,500" },
+  { hours: "Utensils Separate (Daily)", rate: "₹1,500 / mo", badge: "Add-On", note: "Standalone daily dishwashing" },
+  { hours: "Independent Cook (1x/day • 1p)", rate: "₹2,500 / mo", badge: "+₹1,500 / extra", note: "+₹1,500 per extra person" },
+  { hours: "Independent Cook (2x/day • 1p)", rate: "₹4,000 / mo", badge: "+₹3,000 / extra", note: "+₹3,000/extra person • +₹1,000 utensils" },
+  { hours: "2 Hours / day", rate: "₹5,000 – ₹6,000 / mo", badge: "Starter", note: "1BHK/2BHK sweep, mop & utensils OR 1 meal" },
+  { hours: "3 Hours / day", rate: "₹6,500 – ₹7,500 / mo", note: "2BHK/3BHK housekeeping + breakfast/utensils" },
+  { hours: "4 Hours / day", rate: "₹8,000 – ₹10,000 / mo", badge: "Most Popular", note: "Full 2BHK/3BHK housekeeping + family cooking" },
+  { hours: "6 Hours / day", rate: "₹11,000 – ₹13,000 / mo", note: "Full flat upkeep, laundry fold & 2-meal cooking" },
+  { hours: "8–9 Hours / day (Full Day)", rate: "₹16,000 – ₹19,000 / mo", badge: "Full Day", note: "Dedicated full-day helper: cleaning & multi-dish cooking" },
+  { hours: "Live-In (24 Hours)", rate: "₹26,000 – ₹30,000+ / mo", badge: "Optional Tier", note: "Full-time residential helper (+ food & stay)" },
 ];
 
-const HOUSE_MAID_MONTHLY_HI: PricingSlab[] = [
-  { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
-  { hours: "घरेलू कुक (1 समय • 1 व्यक्ति)", rate: "₹2,000 / माह", badge: "+₹1,500 / अतिरिक्त", note: "+₹1,500 प्रति अतिरिक्त व्यक्ति • दोपहर या रात" },
-  { hours: "घरेलू कुक (2 समय • 1 व्यक्ति)", rate: "₹3,000 / माह", badge: "+₹2,000 / वयस्क", note: "+₹2,000 प्रति अतिरिक्त वयस्क • दोपहर + रात" },
-  { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,000 / माह", note: "पूरी सफाई + कुकिंग" },
-  { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
-  { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह", note: "विस्तृत दैनिक कामकाज" },
-  { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹14,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
-  { hours: "24 घंटे लाइव-इन मेड", rate: "₹22,000 – ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" },
+const BANGALORE_HOUSE_MAID_MONTHLY_HI: PricingSlab[] = [
+  { hours: "झाड़ू-पोछा + बाथरूम (सप्ताह में 1x)", rate: "₹3,500 – ₹4,500 / माह", badge: "1/2/3 BHK", note: "1 BHK: ₹3,500 • 2 BHK: ₹4,000 • 3 BHK: ₹4,500" },
+  { hours: "बर्तन (अलग से दैनिक)", rate: "₹1,500 / माह", badge: "ऐड-ऑन", note: "दैनिक रसोई के बर्तन" },
+  { hours: "इंडिपेंडेंट कुक (1 समय • 1 व्यक्ति)", rate: "₹2,500 / माह", badge: "+₹1,500 / व्यक्ति", note: "+₹1,500 प्रति अतिरिक्त व्यक्ति" },
+  { hours: "इंडिपेंडेंट कुक (2 समय • 1 व्यक्ति)", rate: "₹4,000 / माह", badge: "+₹3,000 / व्यक्ति", note: "+₹3,000/व्यक्ति • +₹1,000 बर्तन अतिरिक्त" },
+  { hours: "2 घंटे / दिन", rate: "₹5,000 – ₹6,000 / माह", badge: "स्टार्टर", note: "1BHK/2BHK सफाई व बर्तन या 1 समय खाना" },
+  { hours: "3 घंटे / दिन", rate: "₹6,500 – ₹7,500 / माह", note: "2BHK/3BHK सफाई + नाश्ता/बर्तन या सादा खाना" },
+  { hours: "4 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + ताजा पारिवारिक भोजन" },
+  { hours: "6 घंटे / दिन", rate: "₹11,000 – ₹13,000 / माह", note: "फुल फ्लैट सफाई, कपड़े तह व 2 समय खाना" },
+  { hours: "8–9 घंटे / दिन (फुल डे)", rate: "₹16,000 – ₹19,000 / माह", badge: "फुल डे", note: "समर्पित फुल-डे हेल्पर: सफाई व कुकिंग" },
+  { hours: "लाइव-इन (24 घंटे)", rate: "₹26,000 – ₹30,000+ / माह", badge: "वैकल्पिक", note: "24 घंटे आवासीय सहायक (+ भोजन व आवास)" },
 ];
 
 const ALL_IN_ONE_SINGLE_DAY_EN: PricingSlab[] = [
@@ -188,23 +235,27 @@ const ALL_IN_ONE_SINGLE_DAY_HI: PricingSlab[] = [
   { hours: "पूरा दिन (8 घंटे)", rate: "₹2,699", originalRate: "₹3,199", badge: "₹500 छूट", note: "संपूर्ण घरेलू व कुकिंग सहायता" },
 ];
 
-const ALL_IN_ONE_MONTHLY_EN: PricingSlab[] = [
-  { hours: "2 Hours / day", rate: "₹5,000 / month", badge: "Starter" },
-  { hours: "3 Hours / day", rate: "₹6,000 – ₹7,000 / month" },
-  { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / month", badge: "Most Popular" },
-  { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹10,000 / month" },
-  { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / month", badge: "Full Shift" },
-  { hours: "24 Hours (Live-in Domestic Helper)", rate: "₹22,000 – ₹25,000 / month", badge: "24hr Live-In" },
-];
+function buildAllInOneMonthlyEn(liveInRate: string): PricingSlab[] {
+  return [
+    { hours: "2 Hours / day", rate: "₹5,000 / month", badge: "Starter" },
+    { hours: "3 Hours / day", rate: "₹6,000 – ₹7,000 / month" },
+    { hours: "4 Hours / day", rate: "₹7,000 – ₹8,000 / month", badge: "Most Popular" },
+    { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹10,000 / month" },
+    { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹14,000 / month", badge: "Full Shift" },
+    { hours: "24 Hours (Live-in Domestic Helper)", rate: liveInRate, badge: "24hr Live-In" },
+  ];
+}
 
-const ALL_IN_ONE_MONTHLY_HI: PricingSlab[] = [
-  { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर" },
-  { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,000 / माह" },
-  { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय" },
-  { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह" },
-  { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹14,000 / माह", badge: "फुल शिफ्ट" },
-  { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: "₹22,000 – ₹25,000 / माह", badge: "24hr लाइव-इन" },
-];
+function buildAllInOneMonthlyHi(liveInRate: string): PricingSlab[] {
+  return [
+    { hours: "2 घंटे / दिन", rate: "₹5,000 / माह", badge: "स्टार्टर" },
+    { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,000 / माह" },
+    { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹8,000 / माह", badge: "सबसे लोकप्रिय" },
+    { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹10,000 / माह" },
+    { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹14,000 / माह", badge: "फुल शिफ्ट" },
+    { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: liveInRate, badge: "24hr लाइव-इन" },
+  ];
+}
 
 export const TIER_PRICING_OVERRIDES: Record<
   string,
@@ -215,24 +266,36 @@ export const TIER_PRICING_OVERRIDES: Record<
       en: {
         priceTag: "₹399/hr",
         singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
-        monthlySlabs: HOUSE_MAID_MONTHLY_EN,
+        monthlySlabs: buildHouseMaidMonthlyEn("₹22,000 – ₹25,000 / mo"),
       },
       hi: {
         priceTag: "₹399/घंटा",
         singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
-        monthlySlabs: HOUSE_MAID_MONTHLY_HI,
+        monthlySlabs: buildHouseMaidMonthlyHi("₹22,000 – ₹25,000 / माह"),
       },
     },
     metro: {
       en: {
         priceTag: "₹399/hr",
         singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
-        monthlySlabs: HOUSE_MAID_MONTHLY_EN,
+        monthlySlabs: buildHouseMaidMonthlyEn("₹25,000 – ₹27,000 / mo"),
       },
       hi: {
         priceTag: "₹399/घंटा",
         singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
-        monthlySlabs: HOUSE_MAID_MONTHLY_HI,
+        monthlySlabs: buildHouseMaidMonthlyHi("₹25,000 – ₹27,000 / माह"),
+      },
+    },
+    bangalore: {
+      en: {
+        priceTag: "₹1,500/mo+",
+        singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
+        monthlySlabs: BANGALORE_HOUSE_MAID_MONTHLY_EN,
+      },
+      hi: {
+        priceTag: "₹1,500/माह+",
+        singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
+        monthlySlabs: BANGALORE_HOUSE_MAID_MONTHLY_HI,
       },
     },
   },
@@ -241,24 +304,36 @@ export const TIER_PRICING_OVERRIDES: Record<
       en: {
         priceTag: "₹5,000/mo",
         singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
-        monthlySlabs: ALL_IN_ONE_MONTHLY_EN,
+        monthlySlabs: buildAllInOneMonthlyEn("₹22,000 – ₹25,000 / month"),
       },
       hi: {
         priceTag: "₹5,000/माह",
         singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
-        monthlySlabs: ALL_IN_ONE_MONTHLY_HI,
+        monthlySlabs: buildAllInOneMonthlyHi("₹22,000 – ₹25,000 / माह"),
       },
     },
     metro: {
       en: {
         priceTag: "₹5,000/mo",
         singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
-        monthlySlabs: ALL_IN_ONE_MONTHLY_EN,
+        monthlySlabs: buildAllInOneMonthlyEn("₹25,000 – ₹27,000 / month"),
       },
       hi: {
         priceTag: "₹5,000/माह",
         singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
-        monthlySlabs: ALL_IN_ONE_MONTHLY_HI,
+        monthlySlabs: buildAllInOneMonthlyHi("₹25,000 – ₹27,000 / माह"),
+      },
+    },
+    bangalore: {
+      en: {
+        priceTag: "₹3,500/mo+",
+        singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
+        monthlySlabs: BANGALORE_HOUSE_MAID_MONTHLY_EN,
+      },
+      hi: {
+        priceTag: "₹3,500/माह+",
+        singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
+        monthlySlabs: BANGALORE_HOUSE_MAID_MONTHLY_HI,
       },
     },
   },
@@ -274,8 +349,8 @@ export const TIER_PRICING_OVERRIDES: Record<
           { hours: "4 Hours / day (Part-time Nanny)", rate: "₹6,000 – ₹7,500 / month", note: "Half-Day Childcare & Play" },
           { hours: "8 to 10 Hours / day (Full Day Nanny)", rate: "₹10,000 – ₹12,000 / month", badge: "Day Nanny", note: "Daytime Childcare & Feeding" },
           { hours: "12 Hours / day", rate: "₹13,000 – ₹15,000 / month", note: "Extended Shift Nanny" },
-          { hours: "24 Hours Live-In Nanny", rate: "₹17,000 – ₹20,000 / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare" },
-          { hours: "24 Hours Live-In (Japa Maid - Newborn & Mother Care)", rate: "₹22,000 – ₹28,000 / month", badge: "Certified Japa", note: "Postnatal Massage, Bathing & Care" },
+          { hours: "24 Hours Live-In Nanny", rate: "₹23,000 – ₹25,000 / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare" },
+          { hours: "24 Hours Live-In (Japa Maid - Newborn & Mother Care)", rate: "₹23,000 – ₹28,000 / month", badge: "Certified Japa", note: "Postnatal Massage, Bathing & Care" },
         ],
       },
       hi: {
@@ -288,8 +363,8 @@ export const TIER_PRICING_OVERRIDES: Record<
           { hours: "4 घंटे / दिन (पार्ट-टाइम नानी)", rate: "₹6,000 – ₹7,500 / माह", note: "हाफ-डे शिशु देखभाल व खेल" },
           { hours: "8 से 10 घंटे / दिन (फुल डे नानी)", rate: "₹10,000 से ₹12,000 / माह", badge: "डे नानी", note: "दिनभर शिशु देखभाल व आहार" },
           { hours: "12 घंटे / दिन", rate: "₹13,000 से ₹15,000 / माह", note: "विस्तृत शिफ्ट नानी" },
-          { hours: "24 घंटे (लाइव-इन नानी)", rate: "₹17,000 से ₹20,000 / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल" },
-          { hours: "24 घंटे (जापा मेड - जच्चा-बच्चा देखभाल)", rate: "₹22,000 से ₹28,000 / माह", badge: "सर्टिफाइड जापा", note: "नवजात शिशु व जच्चा मालिश व देखभाल" },
+          { hours: "24 घंटे (लाइव-इन नानी)", rate: "₹23,000 – ₹25,000 / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल" },
+          { hours: "24 घंटे (जापा मेड - जच्चा-बच्चा देखभाल)", rate: "₹23,000 – ₹28,000 / माह", badge: "सर्टिफाइड जापा", note: "नवजात शिशु व जच्चा मालिश व देखभाल" },
         ],
       },
     },
@@ -304,7 +379,7 @@ export const TIER_PRICING_OVERRIDES: Record<
           { hours: "4 Hours / day (Part-time Nanny)", rate: "₹7,000 – ₹8,500 / month", note: "Half-Day Childcare & Play" },
           { hours: "8 to 10 Hours / day (Full Day Nanny)", rate: "₹12,000 – ₹15,000 / month", badge: "Day Nanny", note: "Daytime Childcare & Feeding" },
           { hours: "12 Hours / day", rate: "₹15,000 – ₹18,000 / month", note: "Extended Shift Nanny" },
-          { hours: "24 Hours Live-In Nanny", rate: "₹20,000 – ₹24,000 / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare" },
+          { hours: "24 Hours Live-In Nanny", rate: "₹25,000 – ₹28,000 / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare" },
           { hours: "24 Hours Live-In (Japa Maid - Newborn & Mother Care)", rate: "₹25,000 – ₹32,000 / month", badge: "Certified Japa", note: "Postnatal Massage, Bathing & Care" },
         ],
       },
@@ -318,8 +393,38 @@ export const TIER_PRICING_OVERRIDES: Record<
           { hours: "4 घंटे / दिन (पार्ट-टाइम नानी)", rate: "₹7,000 – ₹8,500 / माह", note: "हाफ-डे शिशु देखभाल व खेल" },
           { hours: "8 से 10 घंटे / दिन (फुल डे नानी)", rate: "₹12,000 से ₹15,000 / माह", badge: "डे नानी", note: "दिनभर शिशु देखभाल व आहार" },
           { hours: "12 घंटे / दिन", rate: "₹15,000 से ₹18,000 / माह", note: "विस्तृत शिफ्ट नानी" },
-          { hours: "24 घंटे (लाइव-इन नानी)", rate: "₹20,000 से ₹24,000 / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल" },
+          { hours: "24 घंटे (लाइव-इन नानी)", rate: "₹25,000 – ₹28,000 / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल" },
           { hours: "24 घंटे (जापा मेड - जच्चा-बच्चा देखभाल)", rate: "₹25,000 से ₹32,000 / माह", badge: "सर्टिफाइड जापा", note: "नवजात शिशु व जच्चा मालिश व देखभाल" },
+        ],
+      },
+    },
+    bangalore: {
+      en: {
+        priceTag: "₹8,500/mo",
+        singleDayHourly: [
+          { hours: "4 Hours (Half Day Nanny)", rate: "₹1,596", note: "Emergency Babysitting" },
+          { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Daytime Child Support" },
+        ],
+        monthlySlabs: [
+          { hours: "Part-Time Nanny (4 Hrs/day)", rate: "₹8,500 – ₹11,000 / month", badge: "Part-Time", note: "Baby feeding, diapering, active play & toddler hygiene" },
+          { hours: "Full-Day Nanny (8–10 Hrs/day)", rate: "₹16,000 – ₹20,000 / month", badge: "Day Nanny", note: "Complete childcare, bottle sterilization & toddler routine" },
+          { hours: "12 Hours / day", rate: "₹18,000 – ₹23,000 / month", note: "Extended Shift Nanny" },
+          { hours: "Live-In Nanny (24 Hours)", rate: "₹26,000 – ₹30,000+ / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare (+ food & stay)" },
+          { hours: "24 Hours Live-In (Japa Maid)", rate: "₹26,000 – ₹34,000 / month", badge: "Certified Japa", note: "Postnatal Newborn & Mother Care" },
+        ],
+      },
+      hi: {
+        priceTag: "₹8,500/माह",
+        singleDayHourly: [
+          { hours: "4 घंटे (हाफ डे नानी)", rate: "₹1,596", note: "इमरजेंसी बेबीसिटिंग" },
+          { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "दिनभर शिशु देखभाल" },
+        ],
+        monthlySlabs: [
+          { hours: "पार्ट-टाइम नानी (4 घंटे/दिन)", rate: "₹8,500 – ₹11,000 / माह", badge: "पार्ट-टाइम", note: "शिशु आहार, डायपर, खेल व स्वच्छता" },
+          { hours: "फुल-डे नानी (8–10 घंटे/दिन)", rate: "₹16,000 – ₹20,000 / माह", badge: "डे नानी", note: "संपूर्ण शिशु देखभाल, बॉटल स्टरलाइजेशन व रूटीन" },
+          { hours: "12 घंटे / दिन", rate: "₹18,000 – ₹23,000 / माह", note: "विस्तृत शिफ्ट नानी" },
+          { hours: "लाइव-इन नानी (24 घंटे)", rate: "₹26,000 – ₹30,000+ / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल (+ भोजन व आवास)" },
+          { hours: "24 घंटे (जापा मेड - जच्चा-बच्चा)", rate: "₹26,000 – ₹34,000 / माह", badge: "सर्टिफाइड जापा", note: "नवजात शिशु व जच्चा मालिश व देखभाल" },
         ],
       },
     },
@@ -334,7 +439,7 @@ export const TIER_PRICING_OVERRIDES: Record<
         monthlySlabs: [
           { hours: "8 Hours / day (Day Shift)", rate: "₹10,000 to ₹12,000 / month", badge: "Day Shift", note: "Elderly Assistance & Walk Support" },
           { hours: "10 to 12 Hours / day (Full Day Shift)", rate: "₹12,000 to ₹15,000 / month", badge: "12hr Shift", note: "Bedside Monitoring & Diet" },
-          { hours: "24 Hours Live-In (Bedside Patient Care)", rate: "₹17,000 to ₹21,000 / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant" },
+          { hours: "24 Hours Live-In (Bedside Patient Care)", rate: "₹23,000 – ₹25,000 / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant" },
         ],
       },
       hi: {
@@ -345,7 +450,7 @@ export const TIER_PRICING_OVERRIDES: Record<
         monthlySlabs: [
           { hours: "8 घंटे / दिन (डे शिफ्ट)", rate: "₹10,000 से ₹12,000 / माह", badge: "डे शिफ्ट", note: "बुजुर्गों का सहारा व देखभाल" },
           { hours: "10 से 12 घंटे / दिन (12 घंटे शिफ्ट)", rate: "₹12,000 से ₹15,000 / माह", badge: "12hr शिफ्ट", note: "समय पर दवा व भोजन की देखरेख" },
-          { hours: "24 घंटे (लाइव-इन मरीज देखभाल)", rate: "₹17,000 से ₹21,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक" },
+          { hours: "24 घंटे (लाइव-इन मरीज देखभाल)", rate: "₹23,000 – ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक" },
         ],
       },
     },
@@ -358,7 +463,7 @@ export const TIER_PRICING_OVERRIDES: Record<
         monthlySlabs: [
           { hours: "8 Hours / day (Day Shift)", rate: "₹12,000 to ₹14,000 / month", badge: "Day Shift", note: "Elderly Assistance & Walk Support" },
           { hours: "10 to 12 Hours / day (Full Day Shift)", rate: "₹14,000 to ₹17,000 / month", badge: "12hr Shift", note: "Bedside Monitoring & Diet" },
-          { hours: "24 Hours Live-In (Bedside Patient Care)", rate: "₹20,000 to ₹25,000 / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant" },
+          { hours: "24 Hours Live-In (Bedside Patient Care)", rate: "₹25,000 – ₹28,000 / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant" },
         ],
       },
       hi: {
@@ -369,7 +474,33 @@ export const TIER_PRICING_OVERRIDES: Record<
         monthlySlabs: [
           { hours: "8 घंटे / दिन (डे शिफ्ट)", rate: "₹12,000 से ₹14,000 / माह", badge: "डे शिफ्ट", note: "बुजुर्गों का सहारा व देखभाल" },
           { hours: "10 से 12 घंटे / दिन (12 घंटे शिफ्ट)", rate: "₹14,000 से ₹17,000 / माह", badge: "12hr शिफ्ट", note: "समय पर दवा व भोजन की देखरेख" },
-          { hours: "24 घंटे (लाइव-इन मरीज देखभाल)", rate: "₹20,000 से ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक" },
+          { hours: "24 घंटे (लाइव-इन मरीज देखभाल)", rate: "₹25,000 – ₹28,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक" },
+        ],
+      },
+    },
+    bangalore: {
+      en: {
+        priceTag: "₹8,500/mo",
+        singleDayHourly: [
+          { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Bedside Attendant" },
+        ],
+        monthlySlabs: [
+          { hours: "Part-Time Senior Care (4 Hrs/day)", rate: "₹8,500 – ₹11,500 / month", badge: "Part-Time", note: "Mobility support, meal prep, walking help & companionship" },
+          { hours: "Full-Day Senior / Patient (8–10 Hrs)", rate: "₹15,000 – ₹19,000 / month", badge: "Day Shift", note: "Bedside assistance, medicine reminders & hygiene monitoring" },
+          { hours: "12 Hours / day (Extended Shift)", rate: "₹18,000 – ₹23,000 / month", badge: "12hr Shift", note: "Day or Night bedside monitoring & diet support" },
+          { hours: "24 Hours Live-In (Bedside Care)", rate: "₹26,000 – ₹32,000+ / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant (+ food & stay)" },
+        ],
+      },
+      hi: {
+        priceTag: "₹8,500/माह",
+        singleDayHourly: [
+          { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "मरीज की देखरेख" },
+        ],
+        monthlySlabs: [
+          { hours: "पार्ट-टाइम सीनियर केयर (4 घंटे/दिन)", rate: "₹8,500 – ₹11,500 / माह", badge: "पार्ट-टाइम", note: "चलने-फिरने में सहारा, भोजन व साथ" },
+          { hours: "फुल-डे सीनियर / पेशेंट (8–10 घंटे)", rate: "₹15,000 – ₹19,000 / माह", badge: "डे शिफ्ट", note: "बेडसाइड सहायता, दवा व स्वच्छता देखरेख" },
+          { hours: "12 घंटे / दिन (विस्तृत शिफ्ट)", rate: "₹18,000 – ₹23,000 / माह", badge: "12hr शिफ्ट", note: "दिन या रात बेडसाइड निगरानी व आहार" },
+          { hours: "24 घंटे (लाइव-इन देखभाल)", rate: "₹26,000 – ₹32,000+ / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक (+ भोजन व आवास)" },
         ],
       },
     },
@@ -658,9 +789,20 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       "100% Police & Aadhaar verified staff"
     ],
     equipmentNotice: "Please provide all necessary equipments, detergents, broom, mop and cooking ingredients for the helper.",
-    pricingTerms: "On-demand single-day hourly service starts at ₹799 (Min 2 hrs) with combo savings on 4+ hrs. Monthly home cooks start at ₹2,000/mo (1 meal, 1 person; +₹1,500/extra person) and ₹3,000/mo (2 meals, 1 person; +₹2,000/extra adult).",
+    pricingTerms: "On-demand single-day hourly service starts at ₹799 (Min 2 hrs) with combo savings on 4+ hrs. Monthly task combos (Sweeping & Mopping ₹2,500–₹4,500/mo, Utensils ₹1,500/mo) and Home Cooks start at ₹2,000–₹2,500/mo (1 meal, 1 person; +₹1,500/extra person) and ₹3,000–₹4,000/mo (2 meals, 1 person; +₹2,000–₹3,000/extra person).",
     singleDayHourly: HOUSE_MAID_SINGLE_DAY_EN,
-    monthlySlabs: HOUSE_MAID_MONTHLY_EN,
+    monthlySlabs: [
+      { hours: "Sweeping, Mopping + Baths (1x/wk)", rate: "₹2,500 – ₹4,500 / mo", badge: "1/2/3 BHK", note: "City & flat size dependent" },
+      { hours: "Utensils Separate (Daily)", rate: "₹1,500 / mo", badge: "Add-On", note: "Standalone daily dishwashing" },
+      { hours: "Home Cook (1 Meal • 1 Person)", rate: "₹2,000 – ₹2,500 / mo", badge: "+₹1,500 / extra", note: "+₹1,500 per extra person • Lunch or Dinner" },
+      { hours: "Home Cook (2 Meals • 1 Person)", rate: "₹3,000 – ₹4,000 / mo", badge: "+₹2k–₹3k / extra", note: "+₹2,000–₹3,000/extra person • +₹1,000 utensils" },
+      { hours: "2 Hours / day", rate: "₹5,000 – ₹6,000 / mo", badge: "Starter", note: "Housekeeping & Vessels" },
+      { hours: "3 Hours / day", rate: "₹6,000 – ₹7,500 / mo", note: "Full Cleaning + Home Cooking" },
+      { hours: "4 Hours / day", rate: "₹7,000 – ₹10,000 / mo", badge: "Most Popular", note: "Full Cleaning + Home Cooking" },
+      { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹13,000 / mo", note: "Deep Routine Help & Chores" },
+      { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹19,000 / mo", badge: "Full Day", note: "Full Day Maid / Housekeeper" },
+      { hours: "24 Hours Live-In Maid", rate: "₹22,000 – ₹30,000+ / mo", badge: "24hr Live-In", note: "Round-the-Clock Stay-at-Home Helper" },
+    ],
     inclusionTabs: [
       COMMON_DOMESTIC_INCLUSION_TABS[0], // Housekeeping
       COMMON_DOMESTIC_INCLUSION_TABS[1], // Dishes
@@ -679,9 +821,20 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         "100% पुलिस व आधार सत्यापित स्टाफ"
       ],
       equipmentNotice: "कृपया मेड/कुक के लिए झाड़ू, पोछा, बाल्टी, सर्फ व राशन सामग्री उपलब्ध कराएं।",
-      pricingTerms: "सिंगल डे ऑन-डिमांड सेवा ₹799 (न्यूनतम 2 घंटे) से शुरू है व 4+ घंटों पर बचत छूट उपलब्ध है। मासिक कुक ₹2,000/माह (1 समय, 1 व्यक्ति; +₹1,500 प्रति अतिरिक्त व्यक्ति) व ₹3,000/माह (2 समय, 1 व्यक्ति; +₹2,000 प्रति अतिरिक्त वयस्क) से शुरू हैं।",
+      pricingTerms: "सिंगल डे ऑन-डिमांड सेवा ₹799 (न्यूनतम 2 घंटे) से शुरू है। मासिक झाड़ू-पोछा ₹2,500–₹4,500/माह, अलग बर्तन ₹1,500/माह और घरेलू कुक ₹2,000–₹2,500/माह (1 समय, 1 व्यक्ति) व ₹3,000–₹4,000/माह (2 समय, 1 व्यक्ति) से शुरू हैं।",
       singleDayHourly: HOUSE_MAID_SINGLE_DAY_HI,
-      monthlySlabs: HOUSE_MAID_MONTHLY_HI,
+      monthlySlabs: [
+        { hours: "झाड़ू-पोछा + बाथरूम (सप्ताह में 1x)", rate: "₹2,500 – ₹4,500 / माह", badge: "1/2/3 BHK", note: "शहर व फ्लैट आकार के अनुसार" },
+        { hours: "बर्तन (अलग से दैनिक)", rate: "₹1,500 / माह", badge: "ऐड-ऑन", note: "दैनिक रसोई के बर्तन" },
+        { hours: "घरेलू कुक (1 समय • 1 व्यक्ति)", rate: "₹2,000 – ₹2,500 / माह", badge: "+₹1,500 / अतिरिक्त", note: "+₹1,500 प्रति अतिरिक्त व्यक्ति • दोपहर या रात" },
+        { hours: "घरेलू कुक (2 समय • 1 व्यक्ति)", rate: "₹3,000 – ₹4,000 / माह", badge: "+₹2k–₹3k / व्यक्ति", note: "+₹2,000–₹3,000/व्यक्ति • +₹1,000 बर्तन" },
+        { hours: "2 घंटे / दिन", rate: "₹5,000 – ₹6,000 / माह", badge: "स्टार्टर", note: "सफाई व बर्तन" },
+        { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,500 / माह", note: "पूरी सफाई + कुकिंग" },
+        { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹10,000 / माह", badge: "सबसे लोकप्रिय", note: "पूरी सफाई + कुकिंग" },
+        { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹13,000 / माह", note: "विस्तृत दैनिक कामकाज" },
+        { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹19,000 / माह", badge: "फुल डे", note: "फुल डे मेड व घरेलू सहायक" },
+        { hours: "24 घंटे लाइव-इन मेड", rate: "₹22,000 – ₹30,000+ / माह", badge: "24hr लाइव-इन", note: "24 घंटे घर पर रहने वाली मेड" },
+      ],
     },
   },
   {
@@ -702,7 +855,14 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     equipmentNotice: "Please provide all necessary equipments, detergents, broom, mop, cooking ingredients and washing supplies.",
     pricingTerms: "These are all prices for a 50% maid 1 month salary one-time service charges with agreement of 3 months free replacement.",
     singleDayHourly: ALL_IN_ONE_SINGLE_DAY_EN,
-    monthlySlabs: ALL_IN_ONE_MONTHLY_EN,
+    monthlySlabs: [
+      { hours: "2 Hours / day", rate: "₹5,000 – ₹6,000 / month", badge: "Starter" },
+      { hours: "3 Hours / day", rate: "₹6,000 – ₹7,500 / month" },
+      { hours: "4 Hours / day", rate: "₹7,000 – ₹10,000 / month", badge: "Most Popular" },
+      { hours: "5 to 6 Hours / day", rate: "₹8,000 – ₹13,000 / month" },
+      { hours: "8 to 10 Hours / day", rate: "₹11,000 – ₹19,000 / month", badge: "Full Shift" },
+      { hours: "24 Hours (Live-in Domestic Helper)", rate: "₹22,000 – ₹30,000+ / month", badge: "24hr Live-In" },
+    ],
     inclusionTabs: [
       COMMON_DOMESTIC_INCLUSION_TABS[0], // Housekeeping
       COMMON_DOMESTIC_INCLUSION_TABS[1], // Dishes
@@ -722,7 +882,14 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       equipmentNotice: "कृपया बर्तन धोने का साबुन, वाशिंग पाउडर, झाड़ू, पोछा व राशन सामग्री उपलब्ध कराएं।",
       pricingTerms: "3 महीने के अनुबंध के साथ 50% एकमुश्त सेवा शुल्क व 3 महीने तक मुफ्त रिप्लेसमेंट।",
       singleDayHourly: ALL_IN_ONE_SINGLE_DAY_HI,
-      monthlySlabs: ALL_IN_ONE_MONTHLY_HI,
+      monthlySlabs: [
+        { hours: "2 घंटे / दिन", rate: "₹5,000 – ₹6,000 / माह", badge: "स्टार्टर" },
+        { hours: "3 घंटे / दिन", rate: "₹6,000 – ₹7,500 / माह" },
+        { hours: "4 घंटे / दिन", rate: "₹7,000 – ₹10,000 / माह", badge: "सबसे लोकप्रिय" },
+        { hours: "5 से 6 घंटे / दिन", rate: "₹8,000 – ₹13,000 / माह" },
+        { hours: "8 से 10 घंटे / दिन", rate: "₹11,000 – ₹19,000 / माह", badge: "फुल शिफ्ट" },
+        { hours: "24 घंटे (लाइव-इन घरेलू सहायक)", rate: "₹22,000 – ₹30,000+ / माह", badge: "24hr लाइव-इन" },
+      ],
     },
   },
   {
@@ -730,7 +897,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     stepNumber: "03",
     title: "Babysitter & Nanny Care",
     shortDesc: "Loving and experienced child caretakers, day nannies, 24hr live-in nannies, and specialized postnatal newborn & mother massage maids (Japa).",
-    priceTag: "₹6,000 – ₹8,500/mo",
+    priceTag: "₹6,000 – ₹11,000/mo",
     badge: "Trained Caregivers",
     category: "maid_care",
     icon: "Users",
@@ -743,11 +910,11 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Daytime Child Support" }
     ],
     monthlySlabs: [
-      { hours: "4 Hours / day (Part-time Nanny)", rate: "₹6,000 – ₹8,500 / month", note: "Half-Day Childcare & Play" },
-      { hours: "8 to 10 Hours / day (Full Day Nanny)", rate: "₹10,000 – ₹15,000 / month", badge: "Day Nanny", note: "Daytime Childcare & Feeding" },
-      { hours: "12 Hours / day", rate: "₹13,000 – ₹18,000 / month", note: "Extended Shift Nanny" },
-      { hours: "24 Hours Live-In Nanny", rate: "₹17,000 – ₹24,000 / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare" },
-      { hours: "24 Hours Live-In (Japa Maid - Newborn & Mother Care)", rate: "₹22,000 – ₹32,000 / month", badge: "Certified Japa", note: "Postnatal Massage, Bathing & Care" }
+      { hours: "4 Hours / day (Part-time Nanny)", rate: "₹6,000 – ₹11,000 / month", note: "Half-Day Childcare & Play" },
+      { hours: "8 to 10 Hours / day (Full Day Nanny)", rate: "₹10,000 – ₹20,000 / month", badge: "Day Nanny", note: "Daytime Childcare & Feeding" },
+      { hours: "12 Hours / day", rate: "₹13,000 – ₹23,000 / month", note: "Extended Shift Nanny" },
+      { hours: "24 Hours Live-In Nanny", rate: "₹23,000 – ₹30,000+ / month", badge: "24hr Nanny", note: "Round-the-Clock Childcare" },
+      { hours: "24 Hours Live-In (Japa Maid - Newborn & Mother Care)", rate: "₹23,000 – ₹34,000 / month", badge: "Certified Japa", note: "Postnatal Massage, Bathing & Care" }
     ],
     inclusionTabs: [
       COMMON_DOMESTIC_INCLUSION_TABS[3], // Nanny Care
@@ -756,7 +923,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     hi: {
       title: "बेबीसिटर, नानी व जापा मेड",
       shortDesc: "शिशु की प्यार से देखभाल, फीडिंग, खेलने, डे-नानी और नवजात शिशु व जच्चा की मालिश (जापा मेड) के लिए प्रशिक्षित स्टाफ।",
-      priceTag: "₹6,000 – ₹8,500/माह",
+      priceTag: "₹6,000 – ₹11,000/माह",
       badge: "प्रशिक्षित नानी",
       features: ["शिशु का आहार, स्वच्छता व संभाल", "24 घंटे लाइव-इन नानी उपलब्ध", "विशेषज्ञ जापा नवजात देखभाल"],
       equipmentNotice: "कृपया शिशु के कपड़े, डायपर, फीडिंग बॉटल और आहार सामग्री उपलब्ध कराएं।",
@@ -766,11 +933,11 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "दिनभर शिशु देखभाल" }
       ],
       monthlySlabs: [
-        { hours: "4 घंटे / दिन (पार्ट-टाइम नानी)", rate: "₹6,000 – ₹8,500 / माह", note: "हाफ-डे शिशु देखभाल व खेल" },
-        { hours: "8 से 10 घंटे / दिन (फुल डे नानी)", rate: "₹10,000 से ₹15,000 / माह", badge: "डे नानी", note: "दिनभर शिशु देखभाल व आहार" },
-        { hours: "12 घंटे / दिन", rate: "₹13,000 से ₹18,000 / माह", note: "विस्तृत शिफ्ट नानी" },
-        { hours: "24 घंटे (लाइव-इन नानी)", rate: "₹17,000 से ₹24,000 / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल" },
-        { hours: "24 घंटे (जापा मेड - जच्चा-बच्चा देखभाल)", rate: "₹22,000 से ₹32,000 / माह", badge: "सर्टिफाइड जापा", note: "नवजात शिशु व जच्चा मालिश व देखभाल" }
+        { hours: "4 घंटे / दिन (पार्ट-टाइम नानी)", rate: "₹6,000 – ₹11,000 / माह", note: "हाफ-डे शिशु देखभाल व खेल" },
+        { hours: "8 से 10 घंटे / दिन (फुल डे नानी)", rate: "₹10,000 – ₹20,000 / माह", badge: "डे नानी", note: "दिनभर शिशु देखभाल व आहार" },
+        { hours: "12 घंटे / दिन", rate: "₹13,000 – ₹23,000 / माह", note: "विस्तृत शिफ्ट नानी" },
+        { hours: "24 घंटे (लाइव-इन नानी)", rate: "₹23,000 – ₹30,000+ / माह", badge: "24hr नानी", note: "24 घंटे शिशु देखभाल" },
+        { hours: "24 घंटे (जापा मेड - जच्चा-बच्चा देखभाल)", rate: "₹23,000 – ₹34,000 / माह", badge: "सर्टिफाइड जापा", note: "नवजात शिशु व जच्चा मालिश व देखभाल" }
       ]
     },
   },
@@ -779,7 +946,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     stepNumber: "04",
     title: "Elderly & Patient Care",
     shortDesc: "Dedicated, compassionate attendants for senior citizens and recovering patients—mobility help, timely medicine reminders & companionship.",
-    priceTag: "₹10,000 – ₹14,000/mo",
+    priceTag: "₹8,500 – ₹19,000/mo",
     badge: "Compassionate Care",
     category: "maid_care",
     icon: "ShieldCheck",
@@ -791,9 +958,10 @@ export const SERVICES_CATALOG: ServiceItem[] = [
       { hours: "Full Day (8-9 hrs)", rate: "₹3,192", note: "Bedside Attendant" }
     ],
     monthlySlabs: [
-      { hours: "8 Hours / day (Day Shift)", rate: "₹10,000 to ₹14,000 / month", badge: "Day Shift", note: "Elderly Assistance & Walk Support" },
-      { hours: "10 to 12 Hours / day (Full Day Shift)", rate: "₹12,000 to ₹17,000 / month", badge: "12hr Shift", note: "Bedside Monitoring & Diet" },
-      { hours: "24 Hours Live-In (Bedside Patient Care)", rate: "₹17,000 to ₹25,000 / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant" }
+      { hours: "4 Hours / day (Part-Time Care)", rate: "₹8,500 – ₹11,500 / month", badge: "Part-Time", note: "Mobility support, meals & companionship" },
+      { hours: "8 to 10 Hours / day (Day Shift)", rate: "₹10,000 – ₹19,000 / month", badge: "Day Shift", note: "Elderly Assistance & Walk Support" },
+      { hours: "12 Hours / day (Extended Shift)", rate: "₹12,000 – ₹23,000 / month", badge: "12hr Shift", note: "Bedside Monitoring & Diet" },
+      { hours: "24 Hours Live-In (Bedside Patient Care)", rate: "₹23,000 – ₹32,000+ / month", badge: "24hr Live-In", note: "Round-the-Clock Attendant" }
     ],
     inclusionTabs: [
       COMMON_DOMESTIC_INCLUSION_TABS[4], // Elder Care
@@ -802,7 +970,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     hi: {
       title: "बुजुर्ग व मरीज देखभाल सहायक",
       shortDesc: "बुजुर्गों और मरीजों की सेवा, सहारा देकर टहलाना, समय पर दवा याद दिलाना व पूरे आदर के साथ देखभाल।",
-      priceTag: "₹10,000 – ₹14,000/माह",
+      priceTag: "₹8,500 – ₹19,000/माह",
       badge: "संवेदनशील देखभाल",
       features: ["टहलाने व व्हीलचेयर में सहायता", "समय पर दवा व भोजन की देखरेख", "पुलिस सत्यापित व अनुशासित स्टाफ"],
       equipmentNotice: "कृपया दवाइयां और डॉक्टर के निर्देश उपलब्ध कराएं।",
@@ -811,9 +979,10 @@ export const SERVICES_CATALOG: ServiceItem[] = [
         { hours: "पूरा दिन (8-9 घंटे)", rate: "₹3,192", note: "मरीज की देखरेख" }
       ],
       monthlySlabs: [
-        { hours: "8 घंटे / दिन (डे शिफ्ट)", rate: "₹10,000 से ₹14,000 / माह", badge: "डे शिफ्ट", note: "बुजुर्गों का सहारा व देखभाल" },
-        { hours: "10 से 12 घंटे / दिन (12 घंटे शिफ्ट)", rate: "₹12,000 से ₹17,000 / माह", badge: "12hr शिफ्ट", note: "समय पर दवा व भोजन की देखरेख" },
-        { hours: "24 घंटे (लाइव-इन मरीज देखभाल)", rate: "₹17,000 से ₹25,000 / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक" }
+        { hours: "4 घंटे / दिन (पार्ट-टाइम केयर)", rate: "₹8,500 – ₹11,500 / माह", badge: "पार्ट-टाइम", note: "चलने-फिरने में सहारा व साथ" },
+        { hours: "8 से 10 घंटे / दिन (डे शिफ्ट)", rate: "₹10,000 – ₹19,000 / माह", badge: "डे शिफ्ट", note: "बुजुर्गों का सहारा व देखभाल" },
+        { hours: "12 घंटे / दिन (विस्तृत शिफ्ट)", rate: "₹12,000 – ₹23,000 / माह", badge: "12hr शिफ्ट", note: "समय पर दवा व भोजन की देखरेख" },
+        { hours: "24 घंटे (लाइव-इन मरीज देखभाल)", rate: "₹23,000 – ₹32,000+ / माह", badge: "24hr लाइव-इन", note: "24 घंटे लगातार बेडसाइड सहायक" }
       ]
     },
   },

@@ -24,6 +24,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { AboutSection } from "@/components/AboutSection";
 import { FAQSection } from "@/components/FAQSection";
 import { MaidBureauComparison } from "@/components/MaidBureauComparison";
+import { DynamicComboCalculator } from "@/components/DynamicComboCalculator";
 import { Footer } from "@/components/Footer";
 import { BookingModal } from "@/components/BookingModal";
 import { ServiceDetailModal } from "@/components/ServiceDetailModal";
@@ -265,6 +266,12 @@ export const LocalityPageClient: React.FC<LocalityPageClientProps> = ({ locality
         onOpenBooking={handleOpenBooking}
         onOpenDetail={handleOpenDetail}
         cityOrLocality={`${locality.name}, ${locality.cityName}`}
+      />
+
+      {/* 5. Dynamic Custom Service Combo Builder */}
+      <DynamicComboCalculator
+        cityName={`${locality.name}, ${locality.cityName}`}
+        onOpenBooking={handleOpenBooking}
       />
 
       {/* 6. Bureau & Agency Comparison */}

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ServicesGrid } from "@/components/ServicesGrid";
+import { DynamicComboCalculator } from "@/components/DynamicComboCalculator";
 import { Testimonials } from "@/components/Testimonials";
 import { AboutSection } from "@/components/AboutSection";
 import { FAQSection } from "@/components/FAQSection";
@@ -54,6 +55,9 @@ export default function Home() {
         onOpenBooking={handleOpenBooking}
         onOpenDetail={handleOpenDetail}
       />
+
+      {/* 4. Dynamic Custom Service Combo Builder */}
+      <DynamicComboCalculator onOpenBooking={handleOpenBooking} />
 
       {/* 5. Local Agra Customer Testimonials */}
       <Testimonials />

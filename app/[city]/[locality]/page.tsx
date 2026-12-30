@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `https://maidprosolution4you.in/${data.citySlug}/${data.slug}`;
 
   const isKalyan = data.citySlug === "kalyan-mumbai";
+  const isBangalore = data.citySlug === "bangalore";
   const isNcr = ["ghaziabad", "noida", "greater-noida", "delhi"].includes(data.citySlug);
 
   const keywords = isKalyan
@@ -53,7 +54,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         `Bookmybai domestic workers ${data.name}`,
         `Maid in ${data.name} ${data.cityName}`,
       ]
-    : isNcr
+    : isBangalore
+      ? [
+          `Maid service in ${data.name} Bangalore`,
+          `Housemaid in ${data.name} Bengaluru`,
+          `Home cook in ${data.name} Bangalore`,
+          `Part time maid and cook ${data.name}`,
+          `Full day maid in ${data.name}`,
+          `24 hour live-in maid ${data.name} Bangalore`,
+          `Babysitter and nanny in ${data.name}`,
+          `Senior care attendant ${data.name}`,
+          `MyGate verified maid ${data.name}`,
+          `Maid agency in ${data.name} Sarjapur Road`,
+        ]
+      : isNcr
       ? [
           `Maid service in ${data.name}`,
           `Housemaid in ${data.name} ${data.cityName}`,

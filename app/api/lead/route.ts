@@ -45,6 +45,12 @@ export async function POST(req: Request) {
           if (result && result.id) {
             externalId = result.id;
           }
+        } else {
+          const errSnippet = await sheetResponse.text().catch(() => "");
+          console.error(
+            `Google Sheet webhook failed with status ${sheetResponse.status}:`,
+            errSnippet.slice(0, 300)
+          );
         }
       } catch (sheetError) {
         console.error("Error forwarding lead to Google Sheet webhook:", sheetError);
