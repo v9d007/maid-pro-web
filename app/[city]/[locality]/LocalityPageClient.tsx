@@ -24,7 +24,6 @@ import { Testimonials } from "@/components/Testimonials";
 import { AboutSection } from "@/components/AboutSection";
 import { FAQSection } from "@/components/FAQSection";
 import { MaidBureauComparison } from "@/components/MaidBureauComparison";
-import { DynamicComboCalculator } from "@/components/DynamicComboCalculator";
 import { Footer } from "@/components/Footer";
 import { BookingModal } from "@/components/BookingModal";
 import { ServiceDetailModal } from "@/components/ServiceDetailModal";
@@ -268,33 +267,27 @@ export const LocalityPageClient: React.FC<LocalityPageClientProps> = ({ locality
         cityOrLocality={`${locality.name}, ${locality.cityName}`}
       />
 
-      {/* 5. Dynamic Custom Service Combo Builder */}
-      <DynamicComboCalculator
-        cityName={`${locality.name}, ${locality.cityName}`}
-        onOpenBooking={handleOpenBooking}
-      />
-
-      {/* 6. Bureau & Agency Comparison */}
+      {/* 5. Bureau & Agency Comparison */}
       <MaidBureauComparison
         cityName={locality.name}
         hiCityName={locality.hiName}
         onOpenBooking={() => handleOpenBooking(`Domestic Help in ${locality.name}`)}
       />
 
-      {/* 7. Customer Testimonials */}
+      {/* 6. Customer Testimonials */}
       <Testimonials />
 
-      {/* 8. About Section */}
+      {/* 7. About Section */}
       <AboutSection city={parentCity} />
 
-      {/* 9. Frequently Asked Questions (Localized) */}
+      {/* 8. Frequently Asked Questions (Localized) */}
       <FAQSection
         cityFaqs={parentCity?.faqs}
         cityName={locality.name}
         hiCityName={locality.hiName}
       />
 
-      {/* 10. Global Footer */}
+      {/* 9. Global Footer */}
       <Footer city={parentCity} />
 
       {/* Callback / Enquiry Modal */}

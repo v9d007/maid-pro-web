@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ServicesGrid } from "@/components/ServicesGrid";
-import { DynamicComboCalculator } from "@/components/DynamicComboCalculator";
 import { Testimonials } from "@/components/Testimonials";
 import { AboutSection } from "@/components/AboutSection";
 import { FAQSection } from "@/components/FAQSection";
@@ -56,22 +55,19 @@ export default function Home() {
         onOpenDetail={handleOpenDetail}
       />
 
-      {/* 4. Dynamic Custom Service Combo Builder */}
-      <DynamicComboCalculator onOpenBooking={handleOpenBooking} />
-
-      {/* 5. Local Agra Customer Testimonials */}
+      {/* 4. Local Agra Customer Testimonials */}
       <Testimonials />
 
-      {/* 6. About Us, Mission & Quick Callback Form */}
+      {/* 5. About Us, Mission & Quick Callback Form */}
       <AboutSection />
 
-      {/* 7. Frequently Asked Questions */}
+      {/* 6. Frequently Asked Questions */}
       <FAQSection />
 
-      {/* 8. Comprehensive Footer */}
+      {/* 7. Comprehensive Footer */}
       <Footer />
 
-      {/* 9. Interactive Service Inclusions & Pricing Detail Sheet */}
+      {/* 8. Interactive Service Inclusions & Pricing Detail Sheet */}
       <ServiceDetailModal
         isOpen={Boolean(selectedDetailService)}
         service={selectedDetailService}
@@ -79,7 +75,7 @@ export default function Home() {
         onRequestCallback={handleRequestCallbackFromDetail}
       />
 
-      {/* 10. Interactive Booking & Estimator Modal */}
+      {/* 9. Interactive Booking & Estimator Modal */}
       <BookingModal
         isOpen={isBookingOpen}
         onClose={handleCloseBooking}

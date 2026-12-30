@@ -757,6 +757,32 @@ export const CITIES_DATA: Record<string, CityInfo> = {
     hasGbpVerification: false,
     verifiedStaffCount: 80,
     avgResponseTime: "1 to 2 Hours",
+    faqs: [
+      {
+        question: "Which areas and townships do you serve in Indore?",
+        answer: "We serve all major residential colonies and gated townships across Indore including Vijay Nagar (Scheme 54 & 78), Palasia, Saket Nagar, Mahalaxmi Nagar (Nipania), Super Corridor (TCS / Infosys belt), Bicholi Mardana, Bengali Square, Annapurna Road, Rajendra Nagar, Sudama Nagar, and Rau (Silicon City).",
+        hiQuestion: "आप इंदौर में किन-किन इलाकों और टाउनशिप में सेवा देते हैं?",
+        hiAnswer: "हम इंदौर के सभी प्रमुख क्षेत्रों जैसे विजय नगर (स्कीम 54 व 78), पलासिया, साकेत नगर, महालक्ष्मी नगर (निपानिया), सुपर कॉरिडोर (TCS/Infosys), बिचौली मर्दना, बंगाली चौराहा, अन्नपूर्णा रोड, राजेन्द्र नगर, सुदामा नगर और राऊ (सिलिकॉन सिटी) में सेवा देते हैं।",
+      },
+      {
+        question: "What are the monthly and hourly maid charges in Indore?",
+        answer: "In Indore, monthly housemaid plans start at ₹5,000/month (2 hrs/day), ₹6,000–₹7,000/month (3 hrs), ₹7,000–₹8,000/month (4 hrs), ₹8,000–₹10,000/month (5–6 hrs), ₹11,000–₹14,000/month (8–10 hrs), and ₹22,000–₹25,000/month for 24-hr live-in house help (₹23,000–₹25,000/month for 24-hr nanny or patient care). Single-day on-demand visits start at ₹799 (2 hrs min).",
+        hiQuestion: "इंदौर में मासिक और प्रति घंटा मेड का शुल्क कितना है?",
+        hiAnswer: "इंदौर में मासिक मेड प्लान ₹5,000/माह (2 घंटे), ₹6,000–₹7,000/माह (3 घंटे), ₹7,000–₹8,000/माह (4 घंटे), ₹8,000–₹10,000/माह (5–6 घंटे), ₹11,000–₹14,000/माह (8–10 घंटे) और 24 घंटे लाइव-इन हाउस हेल्प ₹22,000–₹25,000/माह (नानी व पेशेंट केयर ₹23,000–₹25,000/माह) हैं। एक दिन की बुकिंग ₹799 (न्यूनतम 2 घंटे) से शुरू है।",
+      },
+      {
+        question: "Can I hire a dedicated home cook (Malwa / North Indian / Veg) in Indore?",
+        answer: "Yes! We provide hygienic home cooks across Vijay Nagar, Palasia, Saket, and Super Corridor experienced in Malwa/Indori vegetarian meals, North Indian dishes, and non-veg cooking. Dedicated cook plans start at ₹2,000/month for 1 meal (1 person base; +₹1,500 per extra person) and ₹3,000/month for 2 meals (1 person base; +₹2,000 per extra adult).",
+        hiQuestion: "क्या इंदौर में मालवा व नॉर्थ इंडियन खाना बनाने वाले घरेलू कुक मिलते हैं?",
+        hiAnswer: "हाँ! हमारे पास विजय नगर, पलासिया, साकेत और सुपर कॉरिडोर में शुद्ध शाकाहारी (मालवा/इंदौरी स्वाद) व नॉर्थ इंडियन कुक उपलब्ध हैं। कुक प्लान ₹2,000/माह (1 समय, 1 व्यक्ति; +₹1,500 प्रति अतिरिक्त व्यक्ति) और ₹3,000/माह (2 समय, 1 व्यक्ति; +₹2,000 प्रति अतिरिक्त वयस्क) से शुरू होते हैं।",
+      },
+      {
+        question: "How are maids, nannies, and caretakers verified in Indore?",
+        answer: "Every helper placed in Indore undergoes mandatory UIDAI Aadhaar verification and local/permanent address screening for society security compliance, with MP Police verification assistance and a 3-month free replacement guarantee backed by a 3-day trial.",
+        hiQuestion: "इंदौर में मेड, नानी और केयरटेकर का वेरिफिकेशन कैसे किया जाता है?",
+        hiAnswer: "इंदौर में हर सहायक का आधार कार्ड प्रमाणीकरण और स्थानीय पते का सत्यापन किया जाता है, साथ ही 3 दिन के ट्रायल और 3 महीने की मुफ्त रिप्लेसमेंट गारंटी दी जाती है।",
+      },
+    ],
     localities: [
       { slug: "vijay-nagar", name: "Vijay Nagar", hiName: "विजय नगर", pincode: "452010", landmarks: ["Scheme No 54", "Bombay Hospital", "Orbit Mall", "Sayaji Club"] },
       { slug: "palasia", name: "Palasia", hiName: "पलासिया", pincode: "452001", landmarks: ["Old Palasia", "New Palasia", "56 Dukan", "Industry House", "Geeta Bhawan"] },
