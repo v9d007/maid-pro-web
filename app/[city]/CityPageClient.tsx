@@ -24,6 +24,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { AboutSection } from "@/components/AboutSection";
 import { FAQSection } from "@/components/FAQSection";
 import { MaidBureauComparison } from "@/components/MaidBureauComparison";
+import { DynamicComboCalculator } from "@/components/DynamicComboCalculator";
 import { Footer } from "@/components/Footer";
 import { BookingModal } from "@/components/BookingModal";
 import { ServiceDetailModal } from "@/components/ServiceDetailModal";
@@ -296,6 +297,12 @@ export const CityPageClient: React.FC<CityPageClientProps> = ({ city }) => {
           </div>
         </section>
       )}
+
+      {/* 4b. Dynamic Custom Service Combo Builder */}
+      <DynamicComboCalculator
+        cityName={city.name}
+        onOpenBooking={handleOpenBooking}
+      />
 
       {/* 5. Bureau & Agency Comparison (Addresses Sulekha/Bookmybai/Local agency queries) */}
       <MaidBureauComparison

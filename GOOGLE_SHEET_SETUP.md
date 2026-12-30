@@ -156,8 +156,10 @@ function doPost(e) {
 }
 ```
 
-4. **Deploy as New Version**:
+4. **Deploy as New Version (Important Permissions)**:
    - In the top-right corner, click **Deploy &rarr; Manage deployments**.
-   - Click **✏️ Edit (pencil icon)** on your existing deployment.
+   - Click **✏️ Edit (pencil icon)** on your existing deployment (so the `/exec` URL does not change).
    - Set **Version**: `New version`.
-   - Click **Deploy**.
+   - Set **Execute as**: `Me`.
+   - Set **Who has access**: **`Anyone`** *(critical — otherwise server requests from Next.js return `403 You need access`)*.
+   - Click **Deploy** (and if you create a brand-new deployment instead of editing, update `GOOGLE_SHEET_WEBHOOK_URL` in `.env.local`, Vercel Environment Variables, and `app/api/lead/route.ts`).

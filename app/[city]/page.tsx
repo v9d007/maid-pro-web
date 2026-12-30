@@ -26,25 +26,30 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   }
 
   const isKalyan = city.slug === "kalyan-mumbai";
+  const isBangalore = city.slug === "bangalore";
   const isNcrCity = ["ghaziabad", "noida", "greater-noida", "delhi"].includes(city.slug);
 
   const title = isKalyan
     ? "Maid Service in Kalyan West & East | 100% Verified Housemaids, Cooks & Babysitter - MaidPro"
-    : city.slug === "ghaziabad"
-      ? "Maid Service in Ghaziabad (Indirapuram, Vaishali, Vasundhara) | Verified Maids & Cooks - MaidPro"
-      : city.slug === "noida"
-        ? "Maid Service in Noida & Noida Extension | 100% Verified Housemaids, Cooks & Nannies - MaidPro"
-        : city.slug === "greater-noida"
-          ? "Maid Service in Greater Noida & Techzone 4 | Verified Maids, Cooks & Live-In Help - MaidPro"
-          : city.slug === "delhi"
-            ? "Maid Agency in Delhi NCR | Verified 24-Hour Live-In Maids, Cooks & Japa Care - MaidPro"
-            : `Maid Service in ${city.name} | 100% Verified House Maids & Deep Cleaning`;
+    : isBangalore
+      ? "Maid & Cook Service in Bangalore (Kasavanahalli, Sarjapur Rd, HSR, Bellandur) | MaidPro"
+      : city.slug === "ghaziabad"
+        ? "Maid Service in Ghaziabad (Indirapuram, Vaishali, Vasundhara) | Verified Maids & Cooks - MaidPro"
+        : city.slug === "noida"
+          ? "Maid Service in Noida & Noida Extension | 100% Verified Housemaids, Cooks & Nannies - MaidPro"
+          : city.slug === "greater-noida"
+            ? "Maid Service in Greater Noida & Techzone 4 | Verified Maids, Cooks & Live-In Help - MaidPro"
+            : city.slug === "delhi"
+              ? "Maid Agency in Delhi NCR | Verified 24-Hour Live-In Maids, Cooks & Japa Care - MaidPro"
+              : `Maid Service in ${city.name} | 100% Verified House Maids & Deep Cleaning`;
 
   const description = isKalyan
     ? "Hire 100% Aadhaar & Police-verified housemaids, cooks (veg/non-veg), babysitters, 24-hr live-in maids & deep cleaning in Kalyan West, Kalyan East & Dombivli. Call/WhatsApp: +91 93210 34262."
-    : isNcrCity
-      ? `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24-hr live-in maids, babysitters & Japa nannies in ${city.name}. Zero advance before trial & free replacement guarantee. Call/WhatsApp: +91 93210 34262.`
-      : `${city.tagline}. Hire police-verified housemaids, cooks, babysitters & patient attendants across ${city.name} with instant replacement and zero advance fee.`;
+    : isBangalore
+      ? "Hire 100% Aadhaar & Police-verified housemaids, North/South Indian cooks, nannies, senior caregivers & 24-hr live-in helpers in Bangalore (Kasavanahalli, Sarjapur Road, Haralur, Bellandur, HSR & Whitefield). 3-day trial & 90-day replacement. Call/WhatsApp: +91 93210 34262."
+      : isNcrCity
+        ? `Hire 100% Aadhaar & Police-verified housemaids, home cooks, 24-hr live-in maids, babysitters & Japa nannies in ${city.name}. Zero advance before trial & free replacement guarantee. Call/WhatsApp: +91 93210 34262.`
+        : `${city.tagline}. Hire police-verified housemaids, cooks, babysitters & patient attendants across ${city.name} with instant replacement and zero advance fee.`;
 
   const kalyanKeywords = [
     "Maid service in Kalyan West",
@@ -82,9 +87,30 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     `Deep house cleaning ${city.name}`,
   ];
 
+  const bangaloreKeywords = [
+    "Maid service in Bangalore",
+    "Maid agency in Kasavanahalli Bangalore",
+    "Housemaid in Sarjapur Road Bangalore",
+    "Home cook in Kasavanahalli Haralur Bellandur",
+    "Cook and maid service HSR Layout",
+    "Part time maid in Bangalore",
+    "Full day maid in Bangalore",
+    "24 hour live-in maid Bangalore",
+    "Babysitter and nanny in Bangalore",
+    "Senior care attendant Bangalore",
+    "MyGate verified maid Bangalore",
+    "Deep house cleaning Bangalore",
+  ];
+
   const keywords = isKalyan
     ? [...kalyanKeywords, ...city.localities.map((loc) => `Maid in ${loc.name}`)]
-    : isNcrCity
+    : isBangalore
+      ? [
+          ...bangaloreKeywords,
+          ...city.localities.map((loc) => `Maid in ${loc.name} Bangalore`),
+          ...city.localities.map((loc) => `Cook in ${loc.name} Bangalore`),
+        ]
+      : isNcrCity
       ? [
           ...ncrKeywords,
           ...city.localities.map((loc) => `Maid in ${loc.name}`),
