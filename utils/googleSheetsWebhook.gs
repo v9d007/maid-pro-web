@@ -1,8 +1,10 @@
 /**
- * MaidPro Google Sheets Clean CRM Webhook
- * -----------------------------------------------------------------
- * ONLY captures genuine customer leads with valid Name and Contact Number.
- * Completely ignores and discards empty/cluttered requests.
+ * MaidPro Google Sheets 9-Column CRM Webhook (Monthly Rollover + Email Alert)
+ * ---------------------------------------------------------------------------
+ * 1. Logs user interaction events (`type: "event"`) to "Service Interest & Clicks".
+ * 2. Appends leads to the current month's tab ("MMMM yyyy", e.g. "January 2027")
+ *    at index 0 using the 9-column CRM schema.
+ * 3. Sends an instant HTML + plain-text email alert to maidprosolution@gmail.com.
  */
 
 function doPost(e) {
@@ -10,91 +12,174 @@ function doPost(e) {
   lock.tryLock(10000);
   
   try {
-    if (!e || !e.postData || !e.postData.contents) {
-      return ContentService.createTextOutput(JSON.stringify({ result: "error", message: "No data payload" }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-
+    var doc = SpreadsheetApp.getActiveSpreadsheet();
     var data = JSON.parse(e.postData.contents);
-
+    var now = new Date();
+    var timestampFormatted = Utilities.formatDate(now, "Asia/Kolkata", "dd/MM/yyyy hh:mm:ss a");
+    
     // =========================================================================
-    // STRICT FILTER: Ignore any telemetry/events or entries without Name & Phone
+    // CASE 1: USER CLICKS & SERVICE INTEREST (Tab 2)
     // =========================================================================
     if (data.type === "event") {
-      return ContentService.createTextOutput(JSON.stringify({ result: "ignored_event" }))
+      var eventSheet = doc.getSheetByName("Service Interest & Clicks");
+      if (!eventSheet) {
+        eventSheet = doc.insertSheet("Service Interest & Clicks");
+        eventSheet.appendRow([
+          "Timestamp (IST)",
+          "Event Type",
+          "Service Name / Target",
+          "Interaction Details (Shift / Rate / Area)",
+          "Page Source"
+        ]);
+        eventSheet.setFrozenRows(1);
+      }
+      
+      var eventAction = data.event || "Click";
+      var targetName = data.service_title || data.service || data.service_id || "-";
+      var detailsText = "";
+      
+      if (data.hours && data.rate) {
+        detailsText = "Shift: " + data.hours + " | Rate: " + data.rate;
+      } else if (data.locality) {
+        detailsText = "Area: " + data.locality;
+      } else if (data.name) {
+        detailsText = "Customer: " + data.name;
+      } else {
+        detailsText = "User Interaction";
+      }
+      
+      eventSheet.appendRow([
+        timestampFormatted,
+        eventAction,
+        targetName,
+        detailsText,
+        data.url || "Website"
+      ]);
+      
+      return ContentService.createTextOutput(JSON.stringify({ result: "event_logged" }))
         .setMimeType(ContentService.MimeType.JSON);
     }
+    
+    // =========================================================================
+    // CASE 2: REAL CUSTOMER LEAD INQUIRY (Tab 1 - Monthly Rollover)
+    // =========================================================================
+    var currentMonthName = Utilities.formatDate(now, "Asia/Kolkata", "MMMM yyyy");
+    var leadSheet = doc.getSheetByName(currentMonthName);
 
-    var clientName = data.name ? String(data.name).trim() : "";
-    var clientPhone = data.phone ? String(data.phone).replace(/\D/g, "").trim() : "";
+    if (!leadSheet) {
+      leadSheet = doc.insertSheet(currentMonthName, 0);
 
-    // Reject immediately if Name or 10-digit Phone is missing
-    if (!clientName || clientName.length < 2 || !clientPhone || clientPhone.length < 10) {
-      return ContentService.createTextOutput(JSON.stringify({
-        result: "ignored",
-        message: "Discarded: Requires valid client name and 10-digit phone number."
-      })).setMimeType(ContentService.MimeType.JSON);
+      var allSheets = doc.getSheets();
+      var prevSheet = null;
+      for (var i = 1; i < allSheets.length; i++) {
+        var sName = allSheets[i].getName();
+        if (sName !== "Service Interest & Clicks") {
+          prevSheet = allSheets[i];
+          break;
+        }
+      }
+
+      if (prevSheet && prevSheet.getLastColumn() > 0) {
+        var headers = prevSheet.getRange(1, 1, 1, prevSheet.getLastColumn()).getValues();
+        leadSheet.getRange(1, 1, 1, prevSheet.getLastColumn()).setValues(headers);
+        leadSheet.getRange(1, 1, 1, prevSheet.getLastColumn()).setFontWeight("bold");
+        leadSheet.setFrozenRows(1);
+      } else {
+        leadSheet.appendRow([
+          "Date & Exact Timestamp",
+          "Handled By",
+          "Status",
+          "Client Name",
+          "Contact no.",
+          "City",
+          "Complete Address",
+          "⏰ Work Requirements | कार्य आवश्यकताएँ",
+          "Feedback / Additional Details"
+        ]);
+        leadSheet.setFrozenRows(1);
+      }
     }
 
-    // =========================================================================
-    // APPEND TO CRM INQUIRIES SHEET
-    // =========================================================================
-    var doc = SpreadsheetApp.getActiveSpreadsheet();
-    var leadSheet = doc.getSheetByName("Inquiries") || doc.getActiveSheet();
-    var now = new Date();
-    var timestampStr = Utilities.formatDate(now, "Asia/Kolkata", "dd/MM/yyyy hh:mm:ss a");
-    var todayKey = Utilities.formatDate(now, "Asia/Kolkata", "yyyy-MM-dd");
-    var todayTitle = "📅  " + Utilities.formatDate(now, "Asia/Kolkata", "EEEE, dd MMMM yyyy") + " — Inquiries";
-    
-    // Check if we need to insert a Day Separator for today
-    var scriptProps = PropertiesService.getScriptProperties();
-    var lastSeparatorDate = scriptProps.getProperty("LAST_DAY_SEPARATOR");
-    
-    if (lastSeparatorDate !== todayKey) {
-      leadSheet.appendRow([todayTitle, "", "", "", "", "", "", "", "", "", "", "", ""]);
-      var sepRowIndex = leadSheet.getLastRow();
-      var maxCols = Math.max(leadSheet.getLastColumn(), 13);
-      var sepRange = leadSheet.getRange(sepRowIndex, 1, 1, maxCols);
-      
-      try {
-        sepRange.merge();
-      } catch (err) {}
-      
-      sepRange.setBackground("#E8F0FE");  // Soft pastel highlight
-      sepRange.setFontWeight("bold");
-      sepRange.setFontColor("#1E3A8A");   // Deep blue text
-      sepRange.setFontSize(10);
-      sepRange.setHorizontalAlignment("left");
-      
-      scriptProps.setProperty("LAST_DAY_SEPARATOR", todayKey);
-    }
-    
+    var clientName = data.name ? String(data.name).trim() : "New Client";
     var clientCity = data.city ? String(data.city).trim() : "Agra";
     var fullAddress = data.locality ? String(data.locality).trim() : "";
     
-    // Append the verified customer lead row (Column 4 for Feedback/Notes, Col 12 for Candidate Preference)
-    leadSheet.appendRow([
-      timestampStr,                                            // 1. (A) Date & Exact Timestamp (DD/MM/YYYY hh:mm:ss AM/PM)
-      "Website",                                              // 2. (B) Handled By
-      "1. New Inquiry",                                        // 3. (C) Status
-      data.notes || "",                                        // 4. (D) Feedback/Additional Details (Empty for team notes)
-      clientName,                                              // 5. (E) Client Name
-      clientPhone,                                             // 6. (F) Contact no.
-      clientCity,                                              // 7. (G) City (Dynamic: Agra, Mumbai, Ghaziabad, etc.)
-      fullAddress,                                             // 8. (H) Complete Address
-      data.homeSize || "",                                     // 9. (I) Number of Family Members
-      data.service || "House Maid Service",                   // 10. (J) ⏰ Work Requirements | कार्य आवश्यकताएँ
-      data.shift || "",                                        // 11. (K) Salary Details
-      ""                                                       // 12. (L) Candidate Preference
-    ]);
+    // Clean raw phone number to exactly 10 digits
+    var rawPhone = data.phone ? String(data.phone).replace(/\D/g, "") : "";
+    if (rawPhone.length === 12 && rawPhone.startsWith("91")) {
+      rawPhone = rawPhone.substring(2);
+    } else if (rawPhone.length === 11 && rawPhone.startsWith("0")) {
+      rawPhone = rawPhone.substring(1);
+    }
     
-    return ContentService.createTextOutput(JSON.stringify({
-      result: "success",
-      status: "1. New Inquiry",
-      client: clientName,
-      phone: clientPhone,
-      timestamp: timestampStr
-    })).setMimeType(ContentService.MimeType.JSON);
+    var clientPhone = rawPhone ? "'" + rawPhone : "";
+    var clientService = data.service || "House Maid Service";
+    var clientNotes = data.notes || "";
+
+    // 1. Insert 9-Column Row into Google Sheet
+    leadSheet.appendRow([
+      timestampFormatted,                                      // 1. Date & Exact Timestamp
+      "Website",                                               // 2. Handled By
+      "New Inquiry",                                           // 3. Status
+      clientName,                                              // 4. Client Name
+      clientPhone,                                             // 5. Contact no.
+      clientCity,                                              // 6. City
+      fullAddress,                                             // 7. Complete Address
+      clientService,                                           // 8. ⏰ Work Requirements
+      clientNotes                                              // 9. Feedback / Additional Details
+    ]);
+
+    // 2. INSTANT EMAIL ALERT
+    try {
+      var adminEmails = "maidprosolution@gmail.com"; 
+      var subject = "🚨 New Inquiry: " + clientName + " (" + clientService + " - " + clientCity + ")";
+      var whatsappLink = "https://wa.me/91" + rawPhone + "?text=" + encodeURIComponent("Namaste " + clientName + ", we received your inquiry for " + clientService + " on Maid Pro Solution 4 You. How can we assist you today?");
+      var callLink = "tel:+91" + rawPhone;
+      var sheetLink = doc.getUrl();
+
+      var plainTextFallback = 
+        "New Lead Received!\n\n" +
+        "Name: " + clientName + "\n" +
+        "Phone: +91 " + rawPhone + "\n" +
+        "City: " + clientCity + (fullAddress ? " (" + fullAddress + ")" : "") + "\n" +
+        "Service: " + clientService + "\n" +
+        "Notes: " + (clientNotes || "None") + "\n" +
+        "Time: " + timestampFormatted + "\n\n" +
+        "Open Sheet: " + sheetLink;
+
+      var htmlBody = 
+        '<div style="font-family: Arial, sans-serif; max-width: 600px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background-color: #ffffff;">' +
+          '<h2 style="color: #0f766e; margin-top: 0;">✨ New Client Callback Request</h2>' +
+          '<p style="font-size: 14px; color: #475569;">A new inquiry just arrived from your website:</p>' +
+          
+          '<table style="width: 100%; font-size: 14px; border-collapse: collapse; margin-bottom: 20px;">' +
+            '<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; width: 140px; color: #334155;">Client Name:</td><td style="color: #0f172a; font-weight: 600;">' + clientName + '</td></tr>' +
+            '<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #334155;">Phone Number:</td><td style="color: #0f172a; font-size: 16px; font-weight: bold;">+91 ' + rawPhone + '</td></tr>' +
+            '<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #334155;">City & Area:</td><td style="color: #0f172a;">' + clientCity + (fullAddress ? " (" + fullAddress + ")" : "") + '</td></tr>' +
+            '<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #334155;">Service Needed:</td><td style="color: #0f766e; font-weight: bold;">' + clientService + '</td></tr>' +
+            (clientNotes ? '<tr style="border-bottom: 1px solid #f1f5f9;"><td style="padding: 8px 0; font-weight: bold; color: #334155;">Notes:</td><td style="color: #0f172a;">' + clientNotes + '</td></tr>' : '') +
+            '<tr><td style="padding: 8px 0; font-weight: bold; color: #334155;">Time (IST):</td><td style="color: #64748b;">' + timestampFormatted + '</td></tr>' +
+          '</table>' +
+          
+          '<div style="margin-top: 20px;">' +
+            '<a href="' + callLink + '" style="background-color: #059669; color: white; padding: 10px 18px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px; display: inline-block; margin-right: 10px;">📞 Call Client</a>' +
+            '<a href="' + whatsappLink + '" style="background-color: #25D366; color: white; padding: 10px 18px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px; display: inline-block; margin-right: 10px;">💬 WhatsApp Client</a>' +
+            '<a href="' + sheetLink + '" style="background-color: #475569; color: white; padding: 10px 18px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 13px; display: inline-block;">📊 Open Sheet</a>' +
+          '</div>' +
+        '</div>';
+
+      MailApp.sendEmail({
+        to: adminEmails,
+        subject: subject,
+        body: plainTextFallback,
+        htmlBody: htmlBody
+      });
+    } catch (emailErr) {
+      console.error("Email notification failed: " + emailErr.toString());
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({ result: "success", status: "New Inquiry", timestamp: timestampFormatted }))
+      .setMimeType(ContentService.MimeType.JSON);
       
   } catch (error) {
     return ContentService.createTextOutput(JSON.stringify({ result: "error", error: error.toString() }))
@@ -104,74 +189,13 @@ function doPost(e) {
   }
 }
 
-/**
- * Adds a custom menu in Google Sheets for quick tools
- */
-function onOpen() {
-  var ui = SpreadsheetApp.getUi();
-  ui.createMenu("📋 MaidPro Tools")
-    .addItem("📅 Insert Today's Day Separator", "insertTodayDaySeparator")
-    .addItem("🧹 Clean Up Blank / Empty Rows", "cleanUpEmptyRows")
-    .addToUi();
-}
-
-/**
- * Manually insert today's day separator banner into the Inquiries sheet
- */
-function insertTodayDaySeparator() {
-  var doc = SpreadsheetApp.getActiveSpreadsheet();
-  var leadSheet = doc.getSheetByName("Inquiries") || doc.getActiveSheet();
-  var now = new Date();
-  var todayTitle = "📅  " + Utilities.formatDate(now, "Asia/Kolkata", "EEEE, dd MMMM yyyy") + " — Inquiries";
-  
-  leadSheet.appendRow([todayTitle, "", "", "", "", "", "", "", "", "", "", ""]);
-  var sepRowIndex = leadSheet.getLastRow();
-  var maxCols = Math.max(leadSheet.getLastColumn(), 12);
-  var sepRange = leadSheet.getRange(sepRowIndex, 1, 1, maxCols);
-  
-  try {
-    sepRange.merge();
-  } catch (err) {}
-  
-  sepRange.setBackground("#E8F0FE");
-  sepRange.setFontWeight("bold");
-  sepRange.setFontColor("#1E3A8A");
-  sepRange.setFontSize(10);
-  sepRange.setHorizontalAlignment("left");
-}
-
-/**
- * 1-Click Tool: Deletes any empty/blank inquiry rows where Client Name and Phone are empty
- */
-function cleanUpEmptyRows() {
-  var doc = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = doc.getSheetByName("Inquiries") || doc.getActiveSheet();
-  var lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return;
-  
-  var range = sheet.getRange(2, 1, lastRow - 1, 12);
-  var values = range.getValues();
-  var deletedCount = 0;
-  
-  // Iterate backwards to safely delete rows
-  for (var i = values.length - 1; i >= 0; i--) {
-    var row = values[i];
-    var firstCol = String(row[0] || "").trim();
-    var clientName = String(row[4] || "").trim(); // Col E (Index 4)
-    var contactNo = String(row[5] || "").trim();  // Col F (Index 5)
-    
-    // Keep day separator rows (starts with 📅)
-    if (firstCol.indexOf("📅") !== -1) {
-      continue;
-    }
-    
-    // Delete row if BOTH client name and contact no are empty
-    if (!clientName && !contactNo) {
-      sheet.deleteRow(i + 2);
-      deletedCount++;
-    }
-  }
-  
-  var ui = SpreadsheetApp.getUi();
-  ui.alert("🧹 Clean Up Complete", "Removed " + deletedCount + " blank/empty row(s). Your sheet is now completely clean!", ui.ButtonSet.OK);
+// =========================================================================
+// ONE-TIME PERMISSION AUTHORIZATION HELPER
+// =========================================================================
+function testNotification() {
+  MailApp.sendEmail(
+    "maidprosolution@gmail.com",
+    "✅ Notification Setup Verified",
+    "Email notifications for Maid Pro Solution 4 You are active and working!"
+  );
 }
