@@ -1,7 +1,7 @@
 # Connecting Your Live Google Sheet to MaidPro
 
-Your live spreadsheet columns have already been mapped:
-**Sheet URL**: [https://docs.google.com/spreadsheets/d/1uuU6W-q2BwnDV7qU1jAgw1YRb4e-t4R7GNXzby8HTpU](https://docs.google.com/spreadsheets/d/1uuU6W-q2BwnDV7qU1jAgw1YRb4e-t4R7GNXzby8HTpU)
+Your live 2027 spreadsheet columns have already been mapped:
+**Sheet URL**: [https://docs.google.com/spreadsheets/d/12ckcUpSxf5KRhSMXstkl7MG7ipeRUI3mHdc9Wx7Q_cw](https://docs.google.com/spreadsheets/d/12ckcUpSxf5KRhSMXstkl7MG7ipeRUI3mHdc9Wx7Q_cw)
 
 ---
 
@@ -14,7 +14,7 @@ Your live spreadsheet columns have already been mapped:
 ### Step-by-Step Setup:
 
 1. **Open your Google Sheet**:
-   Go to [https://docs.google.com/spreadsheets/d/1uuU6W-q2BwnDV7qU1jAgw1YRb4e-t4R7GNXzby8HTpU](https://docs.google.com/spreadsheets/d/1uuU6W-q2BwnDV7qU1jAgw1YRb4e-t4R7GNXzby8HTpU)
+   Go to [https://docs.google.com/spreadsheets/d/12ckcUpSxf5KRhSMXstkl7MG7ipeRUI3mHdc9Wx7Q_cw](https://docs.google.com/spreadsheets/d/12ckcUpSxf5KRhSMXstkl7MG7ipeRUI3mHdc9Wx7Q_cw)
 
 2. **Open Apps Script**:
    In the top menu, click **Extensions** &rarr; **Apps Script**.
