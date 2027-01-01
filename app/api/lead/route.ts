@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
     const webhookUrl =
       process.env.GOOGLE_SHEET_WEBHOOK_URL ||
-      "https://script.google.com/macros/s/AKfycbyQ8P4ADx07Q5r8K435kUTjZ8ojXLeh56RqMc620Kh6eEw0zhizp5ttZeLhowZF-QKM/exec";
+      "https://script.google.com/macros/s/AKfycbzLVahGdd9iBJ0MhbGE0TT770Sd9uYWid09Qt8b5o7IAhdFIBy7-Fa-xzG8Q4Zi5o0zaw/exec";
     let externalId = `MP-${Date.now().toString().slice(-6)}`;
 
     if (webhookUrl) {
